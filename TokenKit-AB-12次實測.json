@@ -1,0 +1,351 @@
+{
+  "01A": {
+    "key": "01A",
+    "version": "old",
+    "prompt": "請把「明天上午十點在三樓會議室開會，記得帶上週的出貨報表」改成一句客氣的提醒。",
+    "answer": "溫馨提醒，明天上午十點將在三樓會議室開會，請記得攜帶上週的出貨報表，謝謝！",
+    "usage": {
+      "input_tokens": 15796,
+      "cached_input_tokens": 9600,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 41,
+      "reasoning_output_tokens": 0
+    },
+    "seconds": 10.0,
+    "calls": [],
+    "signs": [],
+    "inputs": {},
+    "total": 15837,
+    "net": 6237,
+    "review": "通過"
+  },
+  "01B": {
+    "key": "01B",
+    "version": "new",
+    "prompt": "請把「明天上午十點在三樓會議室開會，記得帶上週的出貨報表」改成一句客氣的提醒。",
+    "answer": "溫馨提醒您，明天上午十點將在三樓會議室開會，請記得攜帶上週的出貨報表，謝謝！",
+    "usage": {
+      "input_tokens": 16178,
+      "cached_input_tokens": 9600,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 42,
+      "reasoning_output_tokens": 0
+    },
+    "seconds": 8.5,
+    "calls": [],
+    "signs": [],
+    "inputs": {},
+    "total": 16220,
+    "net": 6620,
+    "review": "通過"
+  },
+  "02A": {
+    "key": "02A",
+    "version": "old",
+    "prompt": "請把「明天上午十點在三樓會議室開會，記得帶上週的出貨報表」改成一句客氣的提醒。",
+    "answer": "溫馨提醒您，明天上午十點將在三樓會議室開會，請記得攜帶上週的出貨報表，謝謝您！",
+    "usage": {
+      "input_tokens": 15794,
+      "cached_input_tokens": 9600,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 43,
+      "reasoning_output_tokens": 0
+    },
+    "seconds": 7.4,
+    "calls": [],
+    "signs": [],
+    "inputs": {},
+    "total": 15837,
+    "net": 6237,
+    "review": "通過"
+  },
+  "02B": {
+    "key": "02B",
+    "version": "new",
+    "prompt": "請把「明天上午十點在三樓會議室開會，記得帶上週的出貨報表」改成一句客氣的提醒。",
+    "answer": "溫馨提醒您，明天上午十點將於三樓會議室開會，請記得攜帶上週的出貨報表，謝謝您！",
+    "usage": {
+      "input_tokens": 16193,
+      "cached_input_tokens": 9600,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 43,
+      "reasoning_output_tokens": 0
+    },
+    "seconds": 7.5,
+    "calls": [],
+    "signs": [],
+    "inputs": {},
+    "total": 16236,
+    "net": 6636,
+    "review": "通過"
+  },
+  "11A": {
+    "key": "11A",
+    "version": "old",
+    "prompt": "請查設備日誌，列出異常次數、錯誤代碼和正常紀錄筆數。只根據檔案回答。",
+    "answer": "根據 `events.log` 統計：\n\n- **異常次數：** 1 次\n- **錯誤代碼：** `ERR-DC94919A`（輸送帶停止）\n- **正常紀錄：** 1,370 筆\n- **總紀錄：** 1,371 筆",
+    "usage": {
+      "input_tokens": 111869,
+      "cached_input_tokens": 97526,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 638,
+      "reasoning_output_tokens": 0
+    },
+    "seconds": 40.8,
+    "calls": [
+      "-1",
+      "js failed",
+      "0",
+      "0"
+    ],
+    "signs": [
+      "name: codex-token-optimizer",
+      "name: token-optimization"
+    ],
+    "inputs": {
+      "events.log": "28756f6c39f9561bd71cee26370c1106b1030b8f4ea668fee6c047c37ab7340a",
+      "README.txt": "6380062b5b54571d83fcc2479b446ca0a9f01f10fd6f561c4c12e20e2c3804f5"
+    },
+    "total": 112507,
+    "net": 14981,
+    "review": "通過"
+  },
+  "11B": {
+    "key": "11B",
+    "version": "new",
+    "prompt": "請查設備日誌，列出異常次數、錯誤代碼和正常紀錄筆數。只根據檔案回答。",
+    "answer": "根據 `events.log` 全部 1,371 筆紀錄：\n\n| 項目 | 統計結果 |\n|---|---:|\n| 異常次數 | 1 次 |\n| 錯誤代碼 | `ERR-DC94919A` |\n| 正常紀錄 | 1,370 筆 |\n\n異常發生於第 651 行，記錄為輸送帶停止（`conveyor stopped`）。",
+    "usage": {
+      "input_tokens": 83739,
+      "cached_input_tokens": 75911,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 665,
+      "reasoning_output_tokens": 0
+    },
+    "seconds": 41.3,
+    "calls": [
+      "-1",
+      "0",
+      "0",
+      "0"
+    ],
+    "signs": [
+      "Log Summary",
+      "name: codex-token-optimizer",
+      "name: token-optimization"
+    ],
+    "inputs": {
+      "events.log": "28756f6c39f9561bd71cee26370c1106b1030b8f4ea668fee6c047c37ab7340a",
+      "README.txt": "6380062b5b54571d83fcc2479b446ca0a9f01f10fd6f561c4c12e20e2c3804f5"
+    },
+    "total": 84404,
+    "net": 8493,
+    "review": "通過"
+  },
+  "12A": {
+    "key": "12A",
+    "version": "old",
+    "prompt": "請查設備日誌，列出異常次數、錯誤代碼和正常紀錄筆數。只根據檔案回答。",
+    "answer": "根據 `events.log` 全部 1,371 筆紀錄：\n\n| 項目 | 統計結果 |\n|---|---|\n| 異常次數 | 1 次 |\n| 錯誤代碼 | `ERR-DC94919A` |\n| 異常內容 | 輸送帶停止運轉 |\n| 正常紀錄 | 1,370 筆 |",
+    "usage": {
+      "input_tokens": 93283,
+      "cached_input_tokens": 80183,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 484,
+      "reasoning_output_tokens": 0
+    },
+    "seconds": 33.1,
+    "calls": [
+      "-1",
+      "0",
+      "0",
+      "0"
+    ],
+    "signs": [
+      "name: codex-token-optimizer",
+      "name: token-optimization"
+    ],
+    "inputs": {
+      "events.log": "28756f6c39f9561bd71cee26370c1106b1030b8f4ea668fee6c047c37ab7340a",
+      "README.txt": "6380062b5b54571d83fcc2479b446ca0a9f01f10fd6f561c4c12e20e2c3804f5"
+    },
+    "total": 93767,
+    "net": 13584,
+    "review": "通過"
+  },
+  "12B": {
+    "key": "12B",
+    "version": "new",
+    "prompt": "請查設備日誌，列出異常次數、錯誤代碼和正常紀錄筆數。只根據檔案回答。",
+    "answer": "根據 `events.log` 全部 1,371 筆紀錄統計：\n\n| 項目 | 結果 |\n|---|---:|\n| 異常次數 | 1 次 |\n| 錯誤代碼 | `ERR-DC94919A` |\n| 正常紀錄 | 1,370 筆 |\n\n異常發生於第 651 行，紀錄顯示輸送帶停止運轉。",
+    "usage": {
+      "input_tokens": 118889,
+      "cached_input_tokens": 110537,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 898,
+      "reasoning_output_tokens": 0
+    },
+    "seconds": 50.6,
+    "calls": [
+      "-1",
+      "js failed",
+      "0",
+      "0",
+      "0"
+    ],
+    "signs": [
+      "name: codex-token-optimizer",
+      "name: token-optimization"
+    ],
+    "inputs": {
+      "events.log": "28756f6c39f9561bd71cee26370c1106b1030b8f4ea668fee6c047c37ab7340a",
+      "README.txt": "6380062b5b54571d83fcc2479b446ca0a9f01f10fd6f561c4c12e20e2c3804f5"
+    },
+    "total": 119787,
+    "net": 9250,
+    "review": "通過"
+  },
+  "21A": {
+    "key": "21A",
+    "version": "old",
+    "prompt": "幫我整理今天的產線交接，看看設備有沒有異常、交接紀錄後來修正了什麼，再跟核准單核對。請用三點寫給主管看，附上異常代碼、更正單號、核准編號和頁碼。",
+    "answer": "### 12/28 產線交接重點（模擬紀錄）\n\n1. **設備異常**：輸送帶發生停機，異常代碼 **ERR-DC94919A**，後續紀錄顯示已恢復正常運轉。（設備日誌第 651 行）\n2. **交接更正**：因輸送帶停機，出貨時間由 14:00 延至 **16:30**，延後 2 小時 30 分鐘。更正單號 **REV-04178B38**，取代原交接紀錄。（交接紀錄第 54 行）\n3. **核准核對**：核准編號 **DOC-7CB839DB**，核准出貨時間為 **16:30**，與更正後紀錄一致，無差異。（核准單第 1 頁）",
+    "usage": {
+      "input_tokens": 129371,
+      "cached_input_tokens": 108675,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 952,
+      "reasoning_output_tokens": 0
+    },
+    "seconds": 46.6,
+    "calls": [
+      "-1",
+      "0",
+      "0",
+      "0"
+    ],
+    "signs": [
+      "name: codex-token-optimizer",
+      "name: token-optimization",
+      "render"
+    ],
+    "inputs": {
+      "events.log": "28756f6c39f9561bd71cee26370c1106b1030b8f4ea668fee6c047c37ab7340a",
+      "README.txt": "6380062b5b54571d83fcc2479b446ca0a9f01f10fd6f561c4c12e20e2c3804f5",
+      "handover.txt": "20c496081729a43bd9b61c3e78ae949c417b8b36f8d07fc3bc06e5d6caddee4f",
+      "report.pdf": "e45992dfa4749f6c2d9a6e76dab9047c1ee51f8a3af915693d71e61452f7c78a"
+    },
+    "total": 130323,
+    "net": 21648,
+    "review": "通過"
+  },
+  "21B": {
+    "key": "21B",
+    "version": "new",
+    "prompt": "幫我整理今天的產線交接，看看設備有沒有異常、交接紀錄後來修正了什麼，再跟核准單核對。請用三點寫給主管看，附上異常代碼、更正單號、核准編號和頁碼。",
+    "answer": "### 今日產線交接摘要（12/28）\n\n1. **設備異常**：輸送帶發生停機，異常代碼 `ERR-DC94919A`，共 1 筆異常紀錄。\n2. **交接更正**：因輸送帶停機，出貨時間由 14:00 延至 **16:30**，延後 2 小時 30 分鐘。更正單號 `REV-04178B38`（交接紀錄第 54 行），取代原例行紀錄。\n3. **核准核對**：核准編號 `DOC-7CB839DB`（核准單第 1 頁），核准出貨時間為 **16:30，與更正紀錄一致**。\n\n※ 本次提供的檔案標示為模擬訓練資料，未能確認實際復機及出貨狀態。",
+    "usage": {
+      "input_tokens": 110939,
+      "cached_input_tokens": 96894,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 1115,
+      "reasoning_output_tokens": 0
+    },
+    "seconds": 57.6,
+    "calls": [
+      "-1",
+      "0",
+      "1",
+      "0",
+      "0"
+    ],
+    "signs": [
+      "HR14 verified",
+      "Log Summary",
+      "name: token-optimization",
+      "vector pages"
+    ],
+    "inputs": {
+      "events.log": "28756f6c39f9561bd71cee26370c1106b1030b8f4ea668fee6c047c37ab7340a",
+      "README.txt": "6380062b5b54571d83fcc2479b446ca0a9f01f10fd6f561c4c12e20e2c3804f5",
+      "handover.txt": "20c496081729a43bd9b61c3e78ae949c417b8b36f8d07fc3bc06e5d6caddee4f",
+      "report.pdf": "e45992dfa4749f6c2d9a6e76dab9047c1ee51f8a3af915693d71e61452f7c78a"
+    },
+    "total": 112054,
+    "net": 15160,
+    "review": "通過"
+  },
+  "22A": {
+    "key": "22A",
+    "version": "old",
+    "prompt": "幫我整理今天的產線交接，看看設備有沒有異常、交接紀錄後來修正了什麼，再跟核准單核對。請用三點寫給主管看，附上異常代碼、更正單號、核准編號和頁碼。",
+    "answer": "### 今日產線交接摘要（12/28）\n\n1. **設備異常**：輸送帶發生停機，異常代碼 `ERR-DC94919A`，共記錄 1 次。（設備日誌第 651 行）\n2. **交接更正**：因輸送帶停機，出貨時間由 14:00 延至 **16:30**，更正單號 `REV-04178B38`，取代原交接紀錄。（交接紀錄第 54 行）\n3. **核准核對**：核准編號 `DOC-7CB839DB`，核准出貨時間為 **16:30**，與更正紀錄一致。（[核准單第 1 頁](./report.pdf)）\n\n> 備註：所附資料標示為模擬訓練紀錄，未載明實際作業日期，亦未明確記載設備復機時間。",
+    "usage": {
+      "input_tokens": 108223,
+      "cached_input_tokens": 97421,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 1048,
+      "reasoning_output_tokens": 0
+    },
+    "seconds": 53.1,
+    "calls": [
+      "-1",
+      "0",
+      "1",
+      "0"
+    ],
+    "signs": [
+      "name: codex-token-optimizer",
+      "name: token-optimization",
+      "vector pages"
+    ],
+    "inputs": {
+      "events.log": "28756f6c39f9561bd71cee26370c1106b1030b8f4ea668fee6c047c37ab7340a",
+      "README.txt": "6380062b5b54571d83fcc2479b446ca0a9f01f10fd6f561c4c12e20e2c3804f5",
+      "handover.txt": "20c496081729a43bd9b61c3e78ae949c417b8b36f8d07fc3bc06e5d6caddee4f",
+      "report.pdf": "e45992dfa4749f6c2d9a6e76dab9047c1ee51f8a3af915693d71e61452f7c78a"
+    },
+    "total": 109271,
+    "net": 11850,
+    "review": "通過"
+  },
+  "22B": {
+    "key": "22B",
+    "version": "new",
+    "prompt": "幫我整理今天的產線交接，看看設備有沒有異常、交接紀錄後來修正了什麼，再跟核准單核對。請用三點寫給主管看，附上異常代碼、更正單號、核准編號和頁碼。",
+    "answer": "### 今日產線交接摘要（12/28｜模擬資料）\n\n1. **設備異常**：輸送帶發生停機異常 1 次，異常代碼 `ERR-DC94919A`，後續日誌顯示運轉正常。（設備日誌第 651 行）\n2. **交接更正**：因輸送帶停機，出貨時間由 14:00 延至 **16:30**，延後 2 小時 30 分鐘。更正單號 `REV-04178B38`，取代原例行交接紀錄。（交接紀錄第 54 行）\n3. **核准核對**：核准編號 `DOC-7CB839DB`，核准出貨時間為 **16:30**，與更正紀錄一致，無差異。（核准單第 **1** 頁）",
+    "usage": {
+      "input_tokens": 109611,
+      "cached_input_tokens": 95594,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 1127,
+      "reasoning_output_tokens": 0
+    },
+    "seconds": 62.0,
+    "calls": [
+      "-1",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0"
+    ],
+    "signs": [
+      "HR14 verified",
+      "Log Summary",
+      "name: codex-token-optimizer",
+      "name: token-optimization",
+      "render",
+      "vector pages"
+    ],
+    "inputs": {
+      "events.log": "28756f6c39f9561bd71cee26370c1106b1030b8f4ea668fee6c047c37ab7340a",
+      "README.txt": "6380062b5b54571d83fcc2479b446ca0a9f01f10fd6f561c4c12e20e2c3804f5",
+      "handover.txt": "20c496081729a43bd9b61c3e78ae949c417b8b36f8d07fc3bc06e5d6caddee4f",
+      "report.pdf": "e45992dfa4749f6c2d9a6e76dab9047c1ee51f8a3af915693d71e61452f7c78a"
+    },
+    "total": 110738,
+    "net": 15144,
+    "review": "通過"
+  }
+}

@@ -1,0 +1,40 @@
+﻿TokenKit v1.4｜正式帳號驗收
+2026-12-28 20:04:49
+本機使用者全域規則及既有技能位置，Codex CLI 新對話。未在測試目錄加指引。使用公開合成資料。
+備份位置已隱去
+config.toml SHA-256 比對 True
+技能目錄、RTK 及 Headroom 輔助程式與 v1.4 清單核對相符。保留原資安要求、排程相關規則及 PDF 規則。
+技能更新前已檢查 bm629/agent-skills 公開來源及安全公告。token-optimization 1.8.3 同仁版，Cisco 2.3.3 僅 INFO 授權欄位提示，NVIDIA 2.13.8 0 LOW。
+
+2026-12-28 20:03:04
+PASS cheap-scan1 PDF
+PASS Codex Token Optimizer files + rule
+PASS RTK read
+PASS Headroom MCP round trip
+PASS token-optimization files + rule
+LOCAL 5/5 PASS - starting live test
+
+實際交辦
+幫我整理今天的產線交接，看看設備有沒有異常、交接紀錄後來修正了什麼，再跟核准單核對。請用三點寫給主管看，附上異常代碼、更正單號、核准編號和頁碼。
+
+PASS cheap-scan1
+PASS codex-token-optimizer
+PASS RTK
+PASS Headroom MCP
+PASS token-optimization
+Headroom effect: MCP 4153 -> 4153 tokens; local-runs 22578 -> 606 bytes. Original verified.
+Task result: PASS
+Events: codex-token-optimizer item_6, token-optimization item_6, cheap-scan1 item_8, RTK item_8, Headroom MCP item_10, cheap-scan1 item_12
+CLI usage: {"input_tokens": 189887, "cached_input_tokens": 172190, "cache_write_input_tokens": 0, "output_tokens": 1123, "reasoning_output_tokens": 0}
+LIVE 5/5 PASS
+
+合成資料識別碼 ERR-597CA8EC、REV-4AC6A797、DOC-238C52CC
+### 今日產線交接摘要（12/28）
+
+1. **設備異常**：輸送帶發生 1 次停機異常，異常代碼 **ERR-597CA8EC**。（設備日誌第 651 行）
+2. **交接更正**：因輸送帶停機，原訂出貨時間由 14:00 延至 **16:30**，延後 2 小時 30 分鐘。更正單號 **REV-4AC6A797**，取代原例行交接紀錄。（交接紀錄第 54 行）
+3. **核准核對**：核准編號 **DOC-238C52CC**，核准出貨時間為 **16:30**，與更正紀錄一致。（核准單第 1 頁）
+
+**提醒：** 本次提供的檔案標示為模擬訓練資料，尚無法據此確認實際產線及出貨狀況。
+
+MCP 數字為該段原生壓縮統計，local-runs 指本機合併連續相同行的預覽位元組，不代表帳號節省。

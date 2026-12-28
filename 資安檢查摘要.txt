@@ -1,0 +1,35 @@
+﻿TokenKit v1｜2026-12-28｜內部分享用
+三個技能來自現有本機副本。無版號者以 manifest.json 內的逐檔 SHA-256 識別，公開專案供對照，未證明與上游特定 commit 完全相同。
+• cheap-scan1 本機版，未能確認完全相同的公開版本或授權，限有權使用的內部同仁。依賴 PyMuPDF 2.3，請按公司規範確認使用條款。https://pypi.org/project/PyMuPDF/2.3/
+• codex-token-optimizer 無版號。https://github.com/HelloWorld668/codex-token-optimizer/security/advisories
+• token-optimization 1.8.3 同仁修改版。https://github.com/bm629/agent-skills/security/advisories
+• RTK OSS 1.4.0 Windows x64，內含官方 EXE 與授權。原發行壓縮檔 SHA-256 為 21b784caca5ade58b7db59ef91cd57d6ba453fe16f4416d47351526b0f65ae37，已比對。未附 OpenClaw 外掛，不使用 rewrite、自動放行或攔截。舊版專案過濾器與 rewrite 公告所列受影響版本早於本版。
+https://github.com/rtk-ai/rtk/releases/tag/v1.4.0
+https://github.com/rtk-ai/rtk/security/advisories
+• Headroom AI 0.46.0 以 stdio 啟動，限 compress、retrieve、stats。停用 read、遙測與 beacon，不開 WebSocket 伺服器。官方檔案讀取及 WebSocket 公告分別列出 0.43.0 與 0.35.0 修正版。
+https://github.com/headroomlabs-ai/headroom/security/advisories
+https://pypi.org/project/headroom-ai/0.46.0/
+
+本機檢查範圍
+Cisco AI Defense Skill Scanner 2.3.3（含 behavioral）與 NVIDIA SkillSpector 2.13.8（--no-llm）各掃完整技能目錄。未將技能內容交給外部 LLM。
+cheap-scan1 的 NVIDIA 評分 7 LOW，有一項 MEDIUM，未在 SKILL.md 宣告寫檔範圍。人工核對 read.py 會在指定資料夾產生文字與頁面影像。只使用新工作目錄。
+codex-token-optimizer 的 NVIDIA 評分 0 LOW。
+原 token-optimization 的 NVIDIA 評分 75 HIGH，建議不安裝。人工核對原 SKILL.md 第 317、329、397 行與 references/agent-loop-patterns.md 第 158 行，涉及重設對話指令表、Claude 設定路徑及格式索引文字。原版未隨包散發。修改版移除跨平台指令表、Claude 專屬設定章節，調整格式索引用語並補充不得擅換模型等限制。
+掃描並非安全保證。安裝器、RTK 執行檔、stdin 輔助程式及線上取得的 Python 套件不在技能雙掃範圍。套件固定版本，未逐一鎖定下載檔雜湊。安裝器未數位簽章，請另核對整包雜湊。請勿把機密及個資送入壓縮工具。一般 Codex 對話仍依組織資料政策處理。
+最終版複掃結果：同仁版 token-optimization 的 NVIDIA 評分 0 LOW。三個最終技能的 Cisco 結果皆為 INFO 各一項，均為 SKILL.md 未列授權欄位。兩個 MIT 專案附授權檔。
+
+v1.1 一鍵安裝更新
+三個技能的內容沿用前次雙掃版本。本次變更安裝器、全域備援呼叫路徑與驗收流程。安裝器優先使用本包已下載的 uv 或 PATH 可用的 uv.exe，缺少時從官方 GitHub Release 下載 Windows x64 uv 0.14.0，對照官方發行資產 SHA-256 4599e5fcab7f4eb1c1524c2ead0a95f825971b5d32015cdc22477193b4b7e27f，再解壓使用。Python 3.13 的尋找及下載由 uv 管理。此流程需允許網路存取。
+https://github.com/astral-sh/uv/releases/tag/0.14.0
+
+v1.2 自動對話驗收
+三個技能未改。新增的安裝器驗收程式不在原技能雙掃範圍。完成本機驗收後會連線一次，使用同仁的已登入 Codex 帳號與用量。以臨時工作目錄及合成資料測試，無額外 API 金鑰、不修改信任清單。Codex 仍會依帳號設定載入可用指引與工具。對話失敗不移除已通過本機測試的安裝。若組織禁止連線驗收，請勿執行本版。
+
+v1.3 自動分流與舊版更新
+三個技能目錄不變，調整全域指引、合成驗收任務與安裝程式。已知舊版區塊需符合內建雜湊才可自動更新。備份僅存於本機。自然語言測試不在交辦文字中指定工具，不變更權限或信任設定。測試資料皆由程式產生，正式工作仍須確認資料可用範圍。
+
+v1.4 Headroom 取回修正
+沿用 Headroom AI 0.46.0。更新全域指引、安裝與驗收程式、UTF-8 輔助程式，未更動三個技能的內容。輔助程式只讀指定的公開文字檔或標準輸入，透過本機 stdio MCP 驗證，未啟用 headroom_read 或另架代理。腳本屬於技能雙掃範圍之外。安裝時核對舊輔助程式與舊規則雜湊，自訂版保留。輸出仍可能包含原文，請勿使用敏感資料。
+
+v1.5 效率更新
+延用 v1.4 三個技能、RTK、Headroom 輔助程式及相依版本，僅調整常駐指引、版本辨識與更新流程。保持原有安全檢查、權限與驗收門檻。自訂規則不覆寫。

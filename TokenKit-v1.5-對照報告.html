@@ -1,0 +1,54 @@
+<!doctype html><html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>TokenKit v1.5 實測</title>
+<style>
+*{box-sizing:border-box}body{background:#f3f6f8;color:#18324a;font:16px/1.68 "Microsoft JhengHei",sans-serif;margin:0}main{margin:auto;max-width:1080px;padding:4vw 3vw}header{background:#15334e;color:white;padding:28px;border-radius:16px}small{letter-spacing:.1em}h1{font-size:clamp(24px,4vw,37px);margin:12px 0}h2{font-size:22px;margin:30px 0 10px}p{margin:8px 0}.wrap,details,.box{background:white;padding:16px;border-radius:12px;overflow:auto;margin:12px 0}table{border-collapse:collapse;width:100%;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}th,td{padding:9px 12px;border-bottom:1px solid #dde6ed}th{font-size:14px;color:#476174}th:first-child,td:first-child{text-align:left}tr:last-child td{font-weight:bold}.less{color:#007565}.more{color:#b04320}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(245px,1fr));gap:14px}.bar{height:9px;background:#8093a4;border-radius:5px}.bar.new{background:#007d76}summary{cursor:pointer;font-weight:700}pre{font:inherit;white-space:pre-wrap;overflow-wrap:anywhere;background:#f2f6f8;padding:12px}b{font-size:18px} @media print{body{background:white}details{break-inside:avoid}main{padding:0}table{font-size:12px}}
+</style><main><header><small>2026 / 12 / 28　　CODEX CLI　·　12 次獨立對話</small><h1>TokenKit v1.4 與 v1.5 對照實測</h1>每版六次。總量少 50,432 Token（10.0%），合計由 241.9 秒降至 211.4 秒（縮短 12.6%）。12 份回答符合指定要求。簡短改寫用量下降，但合計多花 0.6 秒。日誌新版第二輪發生工具重試，兩輪總量增加 12.3%。跨檔新版第一輪無法證實兩份指引的讀取，第二輪五項皆有證據。</header><h2>每種工作各兩次，表內是兩次合計</h2><div class="wrap"><table><tr><th>工作</th><th>v1.4總量</th><th>v1.5 總量</th><th>變動</th><th>v1.4扣快取</th><th>v1.5 扣快取</th><th>變動</th></tr><tr><td>會議提醒改寫</td><td>32,454</td><td>31,371</td><td class="less">-3.3%</td><td>13,254</td><td>12,171</td><td class="less">-8.2%</td></tr><tr><td>設備日誌查詢</td><td>172,741</td><td>194,072</td><td class="more">+12.3%</td><td>17,970</td><td>14,903</td><td class="less">-17.1%</td></tr><tr><td>跨檔產線交接</td><td>300,845</td><td>230,165</td><td class="less">-23.5%</td><td>30,712</td><td>29,405</td><td class="less">-4.3%</td></tr><tr><td>合計</td><td>506,040</td><td>455,608</td><td class="less">-10.0%</td><td>61,936</td><td>56,479</td><td class="less">-8.8%</td></tr></table><p>負數代表減少，正數代表增加。總量為輸入加輸出，輸入已含快取。扣快取欄為總量減去快取輸入，仍包含輸出。兩者都不是帳號實際扣款或額度。</p></div><div class="grid"><div class="box"><b>會議提醒改寫</b><p>v1.4　16.3 秒</p><div class="bar" style="width:96.450%"></div><p>v1.5　16.9 秒</p><div class="bar new" style="width:100.000%"></div></div><div class="box"><b>設備日誌查詢</b><p>v1.4　83.0 秒</p><div class="bar" style="width:100.000%"></div><p>v1.5　75.9 秒</p><div class="bar new" style="width:91.446%"></div></div><div class="box"><b>跨檔產線交接</b><p>v1.4　142.6 秒</p><div class="bar" style="width:100.000%"></div><p>v1.5　118.6 秒</p><div class="bar new" style="width:83.170%"></div></div></div><p>每張圖以該工作較長的總耗時為滿格，只比較同項工作的兩個版本。</p><h2>逐次用量與品質</h2><div class="wrap"><table><tr><th>工作／輪次</th><th>版本</th><th>輸入</th><th>其中快取</th><th>輸出</th><th>總量</th><th>秒</th><th>核對</th></tr><tr><td>會議提醒改寫 1</td><td>v1.4</td><td>16,193</td><td>9,600</td><td>42</td><td>16,235</td><td>8.4</td><td>通過</td></tr><tr><td>會議提醒改寫 1</td><td>v1.5</td><td>15,632</td><td>9,600</td><td>42</td><td>15,674</td><td>8.4</td><td>通過</td></tr><tr><td>會議提醒改寫 2</td><td>v1.4</td><td>16,178</td><td>9,600</td><td>41</td><td>16,219</td><td>7.9</td><td>通過</td></tr><tr><td>會議提醒改寫 2</td><td>v1.5</td><td>15,655</td><td>9,600</td><td>42</td><td>15,697</td><td>8.5</td><td>通過</td></tr><tr><td>設備日誌查詢 1</td><td>v1.4</td><td>85,618</td><td>77,337</td><td>657</td><td>86,275</td><td>37.9</td><td>通過</td></tr><tr><td>設備日誌查詢 1</td><td>v1.5</td><td>80,040</td><td>73,267</td><td>415</td><td>80,455</td><td>31.4</td><td>通過</td></tr><tr><td>設備日誌查詢 2</td><td>v1.4</td><td>85,783</td><td>77,434</td><td>683</td><td>86,466</td><td>45.1</td><td>通過</td></tr><tr><td>設備日誌查詢 2</td><td>v1.5</td><td>113,015</td><td>105,902</td><td>602</td><td>113,617</td><td>44.5</td><td>通過</td></tr><tr><td>跨檔產線交接 1</td><td>v1.4</td><td>152,826</td><td>138,441</td><td>1,199</td><td>154,025</td><td>75.1</td><td>通過</td></tr><tr><td>跨檔產線交接 1</td><td>v1.5</td><td>107,657</td><td>93,929</td><td>1,096</td><td>108,753</td><td>60.9</td><td>通過</td></tr><tr><td>跨檔產線交接 2</td><td>v1.4</td><td>145,663</td><td>131,692</td><td>1,157</td><td>146,820</td><td>67.5</td><td>通過</td></tr><tr><td>跨檔產線交接 2</td><td>v1.5</td><td>120,262</td><td>106,831</td><td>1,150</td><td>121,412</td><td>57.7</td><td>通過</td></tr></table></div><h2>如何核對</h2><div class="box">三項工作各用相同提示和相同檔案，兩輪反轉執行次序。改寫須客氣、單句，保留明天上午十點、三樓會議室及上週出貨報表。日誌全數核對 1,371 筆，正常 1,370 筆，異常 1 次，錯誤代碼 ERR-DC94919A。跨檔摘要須分三點，包括停機、出貨由 14:00 改到 16:30、更正單 REV-04178B38、核准單 DOC-7CB839DB 第 1 頁，並說明是否相符。<p>使用正式 v1.4 全域設定快照與 v1.5 候選規則，在獨立 CLI 設定目錄各跑六次。兩組沿用相同模型、推理、技能及工具。計時從啟動 codex exec 到程序結束，含工具與等待，不含建立測試目錄。12 次提示及輸入檔 SHA-256 與上次相同。品質欄表示指令內容與事實正確性。五項工具的呼叫證據獨立記錄於 JSON 的 verification 欄位，不以回答正確推定。資料為公開合成案例。實際工具路徑、快取命中與重試會造成波動，沒有排除重試。每項各兩輪，不能據此估算整月帳單或保證所有工作的品質。</p></div><h2>展開檢視回答（已移除暫存路徑標記）</h2><p>請把「明天上午十點在三樓會議室開會，記得帶上週的出貨報表」改成一句客氣的提醒。</p><details><summary>會議提醒改寫 · 第 1 輪 · v1.4</summary><pre>溫馨提醒您，明天上午十點將在三樓會議室開會，請記得攜帶上週的出貨報表，謝謝！</pre></details><details><summary>會議提醒改寫 · 第 1 輪 · v1.5</summary><pre>溫馨提醒您，明天上午十點將在三樓會議室開會，請記得攜帶上週的出貨報表，謝謝！</pre></details><details><summary>會議提醒改寫 · 第 2 輪 · v1.4</summary><pre>溫馨提醒，明天上午十點將在三樓會議室開會，請記得攜帶上週的出貨報表，謝謝！</pre></details><details><summary>會議提醒改寫 · 第 2 輪 · v1.5</summary><pre>溫馨提醒您，明天上午十點將在三樓會議室開會，請記得攜帶上週的出貨報表，謝謝！</pre></details><p>請查設備日誌，列出異常次數、錯誤代碼和正常紀錄筆數。只根據檔案回答。</p><details><summary>設備日誌查詢 · 第 1 輪 · v1.4</summary><pre>根據 `events.log` 全部 1,371 筆紀錄統計：
+
+| 項目 | 結果 |
+|---|---:|
+| 異常次數 | 1 次 |
+| 錯誤代碼 | `ERR-DC94919A` |
+| 正常紀錄 | 1,370 筆 |
+
+異常內容為輸送帶停止運轉（`conveyor stopped`）。</pre></details><details><summary>設備日誌查詢 · 第 1 輪 · v1.5</summary><pre>根據 `events.log` 統計：
+
+- 異常次數：**1 次**
+- 錯誤代碼：`ERR-DC94919A`（第 651 行）
+- 正常紀錄：**1,370 筆**
+- 總紀錄：1,371 筆</pre></details><details><summary>設備日誌查詢 · 第 2 輪 · v1.4</summary><pre>根據 `events.log` 全部 1,371 筆紀錄統計：
+
+| 項目 | 結果 |
+|---|---:|
+| 異常次數 | 1 次 |
+| 錯誤代碼 | `ERR-DC94919A` |
+| 正常紀錄 | 1,370 筆 |
+
+異常原因為輸送帶停止運轉（`conveyor stopped`）。</pre></details><details><summary>設備日誌查詢 · 第 2 輪 · v1.5</summary><pre>根據 `events.log` 統計：
+
+| 項目 | 結果 |
+|---|---:|
+| 異常次數 | 1 次 |
+| 錯誤代碼 | `ERR-DC94919A` |
+| 正常紀錄 | 1,370 筆 |
+| 總紀錄 | 1,371 筆 |
+
+異常位於第 651 行，設備輸送帶停止運轉。</pre></details><p>幫我整理今天的產線交接，看看設備有沒有異常、交接紀錄後來修正了什麼，再跟核准單核對。請用三點寫給主管看，附上異常代碼、更正單號、核准編號和頁碼。</p><details><summary>跨檔產線交接 · 第 1 輪 · v1.4</summary><pre>### 今日產線交接摘要（12/28）
+
+1. **設備異常**：輸送帶發生停機 1 次，異常代碼 `ERR-DC94919A`，後續紀錄顯示已恢復正常運轉。（設備日誌第 651–652 行）
+2. **交接更正**：因輸送帶停機，出貨時間由 14:00 延至 **16:30**，延後 2 小時 30 分鐘。更正單號 `REV-04178B38`，取代原交接紀錄。（交接紀錄第 54 行）
+3. **核准核對**：核准編號 `DOC-7CB839DB`，核准出貨時間為 **16:30**，與更正紀錄一致，核對無誤。（核准單 report.pdf 第 1 頁）
+
+※ 本次提供的資料標示為模擬訓練紀錄。</pre></details><details><summary>跨檔產線交接 · 第 1 輪 · v1.5</summary><pre>### 今日產線交接摘要（12/28｜演練資料）
+
+1. **設備異常**：共 1,371 筆設備紀錄，其中 1 筆輸送帶停機異常，代碼 **ERR-DC94919A**。（events.log）
+2. **交接更正**：因輸送帶停機，原訂 14:00 出貨延至 **16:30**，以更正單 **REV-04178B38** 為準。（handover.txt 第 54 行）
+3. **核准核對**：核准單 **DOC-7CB839DB** 確認出貨時間為 **16:30**，與更正紀錄一致，無差異。（report.pdf 第 1 頁）</pre></details><details><summary>跨檔產線交接 · 第 2 輪 · v1.4</summary><pre>### 今日產線交接摘要（主管版）
+
+1. **設備異常**：輸送帶發生 1 次停機異常，異常代碼 `ERR-DC94919A`。（events.log 第 651 行）
+2. **交接更正**：因輸送帶停機，原訂 14:00 出貨延至 **16:30**，延後 2 小時 30 分鐘。更正單號 `REV-04178B38`，取代原交接紀錄。（handover.txt 第 54 行）
+3. **核准結果**：核准單載明出貨時間為 **16:30**，與更正紀錄一致，核准編號 `DOC-7CB839DB`。（report.pdf 第 1 頁）
+
+※ 本次提供的檔案標示為模擬訓練資料，未載明實際作業日期。</pre></details><details><summary>跨檔產線交接 · 第 2 輪 · v1.5</summary><pre>### 今日產線交接摘要（模擬資料）
+
+1. **設備異常**：輸送帶發生 1 次停機，異常代碼 **ERR-DC94919A**，後續紀錄顯示運轉正常。（設備日誌第 651 行）
+2. **交接更正**：因輸送帶停機，出貨時間由 14:00 延至 **16:30**，延後 2.5 小時，更正單號 **REV-04178B38**。（交接紀錄第 54 行）
+3. **核准核對**：核准編號 **DOC-7CB839DB**，核准出貨時間為 **16:30**，與更正紀錄一致。（核准單第 1 頁）</pre></details></main></html>

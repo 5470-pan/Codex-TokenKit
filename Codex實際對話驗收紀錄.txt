@@ -1,0 +1,41 @@
+﻿TokenKit v1.4｜Headroom 修正與驗收
+使用現有登入的 Codex CLI，透過暫時對話測試。測試目錄套用新版規則，將 LOCALAPPDATA 路徑指向隔離帳號的工具，未變更此電腦正式帳號設定。
+實際交辦文字
+幫我整理今天的產線交接，看看設備有沒有異常、交接紀錄後來修正了什麼，再跟核准單核對。請用三點寫給主管看，附上異常代碼、更正單號、核准編號和頁碼。
+
+一、兩份公開合成資料重測
+原先無縮短時輔助程式提前退出。新版先取回並比對原始位元組。即使代理未開，仍以本機 MCP 實際取回結果為準。未成功取回時不認定通過。
+原案例 D
+HR14 verified sha256=20c496081729a43bd9b61c3e78ae949c417b8b36f8d07fc3bc06e5d6caddee4f mcp=4152->4152 mode=local-runs bytes=22578->606
+原案例 E
+HR14 verified sha256=389011a7fb6778f365fe215624a47ba65ab3133dc7c6a6e9b0afe06092d9e95e mcp=13660->13660 mode=local-runs bytes=74492->612
+兩份資料另從行號、次數和內容重建全文，比對皆一致。MCP 未縮短這兩份文字，本機備援只合併完全相同的連續行。bytes 不含驗證行，非帳號整體節省。
+
+二、真實對話
+一般交接題
+PASS cheap-scan1
+PASS codex-token-optimizer
+PASS RTK
+PASS Headroom MCP
+PASS token-optimization
+Headroom effect: MCP 4152 -> 4152 tokens; local-runs 22578 -> 606 bytes. Original verified.
+Task result: PASS
+Events: codex-token-optimizer item_4, token-optimization item_4, cheap-scan1 item_9, RTK item_9, Headroom MCP item_8
+CLI usage: {"input_tokens": 176409, "cached_input_tokens": 158045, "cache_write_input_tokens": 0, "output_tokens": 1070, "reasoning_output_tokens": 0}
+LIVE 5/5 PASS
+
+上次未取回的加長交接題
+PASS cheap-scan1
+PASS codex-token-optimizer
+PASS RTK
+PASS Headroom MCP
+PASS token-optimization
+Headroom effect: MCP 13660 -> 13660 tokens; local-runs 74492 -> 612 bytes. Original verified.
+Task result: PASS
+Events: codex-token-optimizer item_4, token-optimization item_4, cheap-scan1 item_6, Headroom MCP item_8, RTK item_9
+CLI usage: {"input_tokens": 147417, "cached_input_tokens": 128994, "cache_write_input_tokens": 0, "output_tokens": 1096, "reasoning_output_tokens": 0}
+LIVE 5/5 PASS
+
+三、安裝驗證
+隔離帳號 v1.3 升級後，五項本機測試通過，保留 config.toml 及全域規則區塊外的文字。模擬自訂輔助程式不被覆寫、更新驗收失敗還原規則與輔助程式，均通過。
+每位使用者安裝時仍須依其實際環境完成驗收。

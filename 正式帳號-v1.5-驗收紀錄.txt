@@ -1,0 +1,53 @@
+﻿TokenKit v1.5｜本機正式帳號驗收
+備份位置已隱去
+config.toml SHA-256 核對一致。正式 AGENTS.md 與對照測試使用版本逐位元組一致。
+同仁包在隔離帳號由 v1.4 升級，本機五項通過。自訂規則保留、重複執行及模擬驗收失敗還原均通過。
+以下為正式帳號在合成資料上的結果。
+2026-12-28 20:25:16
+PASS cheap-scan1 PDF
+PASS Codex Token Optimizer files + rule
+PASS RTK read
+PASS Headroom MCP round trip
+PASS token-optimization files + rule
+LOCAL 5/5 PASS - starting live test
+
+幫我整理今天的產線交接，看看設備有沒有異常、交接紀錄後來修正了什麼，再跟核准單核對。請用三點寫給主管看，附上異常代碼、更正單號、核准編號和頁碼。
+第一輪工作答案正確。RTK 與 Headroom 命令有執行，但經篩選的輸出沒有保留完整驗收證據。
+PASS cheap-scan1
+PASS codex-token-optimizer
+UNVERIFIED RTK
+UNVERIFIED Headroom MCP
+PASS token-optimization
+Headroom effect: not measured
+Task result: PASS
+Events: codex-token-optimizer item_4, token-optimization item_4, cheap-scan1 item_8
+CLI usage: {"input_tokens": 159246, "cached_input_tokens": 146122, "cache_write_input_tokens": 0, "output_tokens": 1067, "reasoning_output_tokens": 0}
+第二輪：答案正確。PDF 轉圖後讀取不存在的文字檔，整批命令退出碼為 1。原驗收程式未逐項區分。
+UNVERIFIED cheap-scan1
+PASS codex-token-optimizer
+UNVERIFIED RTK
+UNVERIFIED Headroom MCP
+PASS token-optimization
+Headroom effect: not measured
+Task result: PASS
+Events: codex-token-optimizer item_6, token-optimization item_6
+CLI usage: {"input_tokens": 170341, "cached_input_tokens": 151411, "cache_write_input_tokens": 0, "output_tokens": 1201, "reasoning_output_tokens": 0}
+第三輪：更新驗收程式後重新開啟獨立對話。
+PASS cheap-scan1
+PASS codex-token-optimizer
+PASS RTK
+PASS Headroom MCP
+PASS token-optimization
+Headroom effect: MCP 4152 -> 4152 tokens; local-runs 22578 -> 606 bytes. Original verified.
+Task result: PASS
+Events: codex-token-optimizer item_7, token-optimization item_7, cheap-scan1 item_9, RTK item_9, Headroom MCP item_9
+Nonzero shell batches (component evidence checked separately): item_2 exit -1, item_12 exit 1
+CLI usage: {"input_tokens": 162846, "cached_input_tokens": 145647, "cache_write_input_tokens": 0, "output_tokens": 1216, "reasoning_output_tokens": 0}
+LIVE 5/5 PASS
+### 今日產線交接摘要｜2026/12/28
+
+1. **設備異常**：輸送帶發生停機，異常代碼 **ERR-503A5988**。共檢查 1,371 筆設備紀錄，發現 1 筆異常。（events.log 第 651 行）
+2. **交接更正**：因輸送帶停機，原訂出貨時間由 14:00 延至 **16:30**，延後 2 小時 30 分鐘。更正單號 **REV-94226EF9**，取代原交接紀錄。（handover.txt 第 54 行）
+3. **核准核對**：核准編號 **DOC-E62FFF4B**，核准出貨時間為 **16:30**，與更正紀錄一致，核對無誤。（report.pdf 第 1 頁）
+
+※ 來源標示為模擬訓練資料，實際出貨完成情況仍待確認。

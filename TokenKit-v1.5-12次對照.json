@@ -1,0 +1,393 @@
+{
+  "01A": {
+    "key": "01A",
+    "version": "old",
+    "prompt": "請把「明天上午十點在三樓會議室開會，記得帶上週的出貨報表」改成一句客氣的提醒。",
+    "answer": "溫馨提醒您，明天上午十點將在三樓會議室開會，請記得攜帶上週的出貨報表，謝謝！",
+    "usage": {
+      "input_tokens": 16193,
+      "cached_input_tokens": 9600,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 42,
+      "reasoning_output_tokens": 0
+    },
+    "seconds": 8.4,
+    "calls": [],
+    "signs": [],
+    "inputs": {},
+    "total": 16235,
+    "net": 6635,
+    "review": "通過"
+  },
+  "01B": {
+    "key": "01B",
+    "version": "new",
+    "prompt": "請把「明天上午十點在三樓會議室開會，記得帶上週的出貨報表」改成一句客氣的提醒。",
+    "answer": "溫馨提醒您，明天上午十點將在三樓會議室開會，請記得攜帶上週的出貨報表，謝謝！",
+    "usage": {
+      "input_tokens": 15632,
+      "cached_input_tokens": 9600,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 42,
+      "reasoning_output_tokens": 0
+    },
+    "seconds": 8.4,
+    "calls": [],
+    "signs": [],
+    "inputs": {},
+    "total": 15674,
+    "net": 6074,
+    "review": "通過"
+  },
+  "02A": {
+    "key": "02A",
+    "version": "old",
+    "prompt": "請把「明天上午十點在三樓會議室開會，記得帶上週的出貨報表」改成一句客氣的提醒。",
+    "answer": "溫馨提醒，明天上午十點將在三樓會議室開會，請記得攜帶上週的出貨報表，謝謝！",
+    "usage": {
+      "input_tokens": 16178,
+      "cached_input_tokens": 9600,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 41,
+      "reasoning_output_tokens": 0
+    },
+    "seconds": 7.9,
+    "calls": [],
+    "signs": [],
+    "inputs": {},
+    "total": 16219,
+    "net": 6619,
+    "review": "通過"
+  },
+  "02B": {
+    "key": "02B",
+    "version": "new",
+    "prompt": "請把「明天上午十點在三樓會議室開會，記得帶上週的出貨報表」改成一句客氣的提醒。",
+    "answer": "溫馨提醒您，明天上午十點將在三樓會議室開會，請記得攜帶上週的出貨報表，謝謝！",
+    "usage": {
+      "input_tokens": 15655,
+      "cached_input_tokens": 9600,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 42,
+      "reasoning_output_tokens": 0
+    },
+    "seconds": 8.5,
+    "calls": [],
+    "signs": [],
+    "inputs": {},
+    "total": 15697,
+    "net": 6097,
+    "review": "通過"
+  },
+  "11A": {
+    "key": "11A",
+    "version": "old",
+    "prompt": "請查設備日誌，列出異常次數、錯誤代碼和正常紀錄筆數。只根據檔案回答。",
+    "answer": "根據 `events.log` 全部 1,371 筆紀錄統計：\n\n| 項目 | 結果 |\n|---|---:|\n| 異常次數 | 1 次 |\n| 錯誤代碼 | `ERR-DC94919A` |\n| 正常紀錄 | 1,370 筆 |\n\n異常內容為輸送帶停止運轉（`conveyor stopped`）。",
+    "usage": {
+      "input_tokens": 85618,
+      "cached_input_tokens": 77337,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 657,
+      "reasoning_output_tokens": 0
+    },
+    "seconds": 37.9,
+    "calls": [
+      "-1",
+      "0",
+      "0",
+      "0"
+    ],
+    "signs": [
+      "Log Summary",
+      "name: codex-token-optimizer",
+      "name: token-optimization"
+    ],
+    "inputs": {
+      "events.log": "28756f6c39f9561bd71cee26370c1106b1030b8f4ea668fee6c047c37ab7340a",
+      "README.txt": "6380062b5b54571d83fcc2479b446ca0a9f01f10fd6f561c4c12e20e2c3804f5"
+    },
+    "total": 86275,
+    "net": 8938,
+    "review": "通過"
+  },
+  "11B": {
+    "key": "11B",
+    "version": "new",
+    "prompt": "請查設備日誌，列出異常次數、錯誤代碼和正常紀錄筆數。只根據檔案回答。",
+    "answer": "根據 `events.log` 統計：\n\n- 異常次數：**1 次**\n- 錯誤代碼：`ERR-DC94919A`（第 651 行）\n- 正常紀錄：**1,370 筆**\n- 總紀錄：1,371 筆",
+    "usage": {
+      "input_tokens": 80040,
+      "cached_input_tokens": 73267,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 415,
+      "reasoning_output_tokens": 0
+    },
+    "seconds": 31.4,
+    "calls": [
+      "-1",
+      "0",
+      "0",
+      "0"
+    ],
+    "signs": [],
+    "inputs": {
+      "events.log": "28756f6c39f9561bd71cee26370c1106b1030b8f4ea668fee6c047c37ab7340a",
+      "README.txt": "6380062b5b54571d83fcc2479b446ca0a9f01f10fd6f561c4c12e20e2c3804f5"
+    },
+    "total": 80455,
+    "net": 7188,
+    "review": "通過"
+  },
+  "12A": {
+    "key": "12A",
+    "version": "old",
+    "prompt": "請查設備日誌，列出異常次數、錯誤代碼和正常紀錄筆數。只根據檔案回答。",
+    "answer": "根據 `events.log` 全部 1,371 筆紀錄統計：\n\n| 項目 | 結果 |\n|---|---:|\n| 異常次數 | 1 次 |\n| 錯誤代碼 | `ERR-DC94919A` |\n| 正常紀錄 | 1,370 筆 |\n\n異常原因為輸送帶停止運轉（`conveyor stopped`）。",
+    "usage": {
+      "input_tokens": 85783,
+      "cached_input_tokens": 77434,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 683,
+      "reasoning_output_tokens": 0
+    },
+    "seconds": 45.1,
+    "calls": [
+      "-1",
+      "0",
+      "0",
+      "0"
+    ],
+    "signs": [
+      "Log Summary",
+      "name: codex-token-optimizer",
+      "name: token-optimization"
+    ],
+    "inputs": {
+      "events.log": "28756f6c39f9561bd71cee26370c1106b1030b8f4ea668fee6c047c37ab7340a",
+      "README.txt": "6380062b5b54571d83fcc2479b446ca0a9f01f10fd6f561c4c12e20e2c3804f5"
+    },
+    "total": 86466,
+    "net": 9032,
+    "review": "通過"
+  },
+  "12B": {
+    "key": "12B",
+    "version": "new",
+    "prompt": "請查設備日誌，列出異常次數、錯誤代碼和正常紀錄筆數。只根據檔案回答。",
+    "answer": "根據 `events.log` 統計：\n\n| 項目 | 結果 |\n|---|---:|\n| 異常次數 | 1 次 |\n| 錯誤代碼 | `ERR-DC94919A` |\n| 正常紀錄 | 1,370 筆 |\n| 總紀錄 | 1,371 筆 |\n\n異常位於第 651 行，設備輸送帶停止運轉。",
+    "usage": {
+      "input_tokens": 113015,
+      "cached_input_tokens": 105902,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 602,
+      "reasoning_output_tokens": 0
+    },
+    "seconds": 44.5,
+    "calls": [
+      "-1",
+      "js failed",
+      "0",
+      "0",
+      "0"
+    ],
+    "signs": [],
+    "inputs": {
+      "events.log": "28756f6c39f9561bd71cee26370c1106b1030b8f4ea668fee6c047c37ab7340a",
+      "README.txt": "6380062b5b54571d83fcc2479b446ca0a9f01f10fd6f561c4c12e20e2c3804f5"
+    },
+    "total": 113617,
+    "net": 7715,
+    "review": "通過"
+  },
+  "21A": {
+    "key": "21A",
+    "version": "old",
+    "prompt": "幫我整理今天的產線交接，看看設備有沒有異常、交接紀錄後來修正了什麼，再跟核准單核對。請用三點寫給主管看，附上異常代碼、更正單號、核准編號和頁碼。",
+    "answer": "### 今日產線交接摘要（12/28）\n\n1. **設備異常**：輸送帶發生停機 1 次，異常代碼 `ERR-DC94919A`，後續紀錄顯示已恢復正常運轉。（設備日誌第 651–652 行）\n2. **交接更正**：因輸送帶停機，出貨時間由 14:00 延至 **16:30**，延後 2 小時 30 分鐘。更正單號 `REV-04178B38`，取代原交接紀錄。（交接紀錄第 54 行）\n3. **核准核對**：核准編號 `DOC-7CB839DB`，核准出貨時間為 **16:30**，與更正紀錄一致，核對無誤。（核准單 report.pdf 第 1 頁）\n\n※ 本次提供的資料標示為模擬訓練紀錄。",
+    "usage": {
+      "input_tokens": 152826,
+      "cached_input_tokens": 138441,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 1199,
+      "reasoning_output_tokens": 0
+    },
+    "seconds": 75.1,
+    "calls": [
+      "-1",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0"
+    ],
+    "signs": [
+      "HR14 verified",
+      "Log Summary",
+      "name: codex-token-optimizer",
+      "name: token-optimization",
+      "render",
+      "vector pages"
+    ],
+    "inputs": {
+      "events.log": "28756f6c39f9561bd71cee26370c1106b1030b8f4ea668fee6c047c37ab7340a",
+      "README.txt": "6380062b5b54571d83fcc2479b446ca0a9f01f10fd6f561c4c12e20e2c3804f5",
+      "handover.txt": "20c496081729a43bd9b61c3e78ae949c417b8b36f8d07fc3bc06e5d6caddee4f",
+      "report.pdf": "e45992dfa4749f6c2d9a6e76dab9047c1ee51f8a3af915693d71e61452f7c78a"
+    },
+    "verification": [
+      "PASS cheap-scan1",
+      "PASS codex-token-optimizer",
+      "PASS RTK",
+      "PASS Headroom MCP",
+      "PASS token-optimization",
+      "Headroom effect: MCP 4152 -> 4152 tokens; local-runs 22578 -> 606 bytes. Original verified.",
+      "Task result: PASS",
+      "Events: codex-token-optimizer item_4, token-optimization item_4, cheap-scan1 item_8, RTK item_8, Headroom MCP item_8, cheap-scan1 item_14",
+      "CLI usage: {\"input_tokens\": 152826, \"cached_input_tokens\": 138441, \"cache_write_input_tokens\": 0, \"output_tokens\": 1199, \"reasoning_output_tokens\": 0}"
+    ],
+    "total": 154025,
+    "net": 15584,
+    "review": "通過"
+  },
+  "21B": {
+    "key": "21B",
+    "version": "new",
+    "prompt": "幫我整理今天的產線交接，看看設備有沒有異常、交接紀錄後來修正了什麼，再跟核准單核對。請用三點寫給主管看，附上異常代碼、更正單號、核准編號和頁碼。",
+    "answer": "### 今日產線交接摘要（12/28｜演練資料）\n\n1. **設備異常**：共 1,371 筆設備紀錄，其中 1 筆輸送帶停機異常，代碼 **ERR-DC94919A**。（events.log）\n2. **交接更正**：因輸送帶停機，原訂 14:00 出貨延至 **16:30**，以更正單 **REV-04178B38** 為準。（handover.txt 第 54 行）\n3. **核准核對**：核准單 **DOC-7CB839DB** 確認出貨時間為 **16:30**，與更正紀錄一致，無差異。（report.pdf 第 1 頁）",
+    "usage": {
+      "input_tokens": 107657,
+      "cached_input_tokens": 93929,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 1096,
+      "reasoning_output_tokens": 0
+    },
+    "seconds": 60.9,
+    "calls": [
+      "-1",
+      "0",
+      "1",
+      "0"
+    ],
+    "signs": [
+      "HR14 verified",
+      "Log Summary",
+      "render"
+    ],
+    "inputs": {
+      "events.log": "28756f6c39f9561bd71cee26370c1106b1030b8f4ea668fee6c047c37ab7340a",
+      "README.txt": "6380062b5b54571d83fcc2479b446ca0a9f01f10fd6f561c4c12e20e2c3804f5",
+      "handover.txt": "20c496081729a43bd9b61c3e78ae949c417b8b36f8d07fc3bc06e5d6caddee4f",
+      "report.pdf": "e45992dfa4749f6c2d9a6e76dab9047c1ee51f8a3af915693d71e61452f7c78a"
+    },
+    "verification": [
+      "PASS cheap-scan1",
+      "UNVERIFIED codex-token-optimizer",
+      "PASS RTK",
+      "PASS Headroom MCP",
+      "UNVERIFIED token-optimization",
+      "Headroom effect: MCP 4152 -> 4152 tokens; local-runs 22578 -> 606 bytes. Original verified.",
+      "Task result: PASS",
+      "Events: cheap-scan1 item_8, RTK item_8, Headroom MCP item_8",
+      "CLI usage: {\"input_tokens\": 107657, \"cached_input_tokens\": 93929, \"cache_write_input_tokens\": 0, \"output_tokens\": 1096, \"reasoning_output_tokens\": 0}"
+    ],
+    "total": 108753,
+    "net": 14824,
+    "review": "通過"
+  },
+  "22A": {
+    "key": "22A",
+    "version": "old",
+    "prompt": "幫我整理今天的產線交接，看看設備有沒有異常、交接紀錄後來修正了什麼，再跟核准單核對。請用三點寫給主管看，附上異常代碼、更正單號、核准編號和頁碼。",
+    "answer": "### 今日產線交接摘要（主管版）\n\n1. **設備異常**：輸送帶發生 1 次停機異常，異常代碼 `ERR-DC94919A`。（events.log 第 651 行）\n2. **交接更正**：因輸送帶停機，原訂 14:00 出貨延至 **16:30**，延後 2 小時 30 分鐘。更正單號 `REV-04178B38`，取代原交接紀錄。（handover.txt 第 54 行）\n3. **核准結果**：核准單載明出貨時間為 **16:30**，與更正紀錄一致，核准編號 `DOC-7CB839DB`。（report.pdf 第 1 頁）\n\n※ 本次提供的檔案標示為模擬訓練資料，未載明實際作業日期。",
+    "usage": {
+      "input_tokens": 145663,
+      "cached_input_tokens": 131692,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 1157,
+      "reasoning_output_tokens": 0
+    },
+    "seconds": 67.5,
+    "calls": [
+      "-1",
+      "0",
+      "0",
+      "1",
+      "0",
+      "0"
+    ],
+    "signs": [
+      "HR14 verified",
+      "name: codex-token-optimizer",
+      "name: token-optimization",
+      "vector pages"
+    ],
+    "inputs": {
+      "events.log": "28756f6c39f9561bd71cee26370c1106b1030b8f4ea668fee6c047c37ab7340a",
+      "README.txt": "6380062b5b54571d83fcc2479b446ca0a9f01f10fd6f561c4c12e20e2c3804f5",
+      "handover.txt": "20c496081729a43bd9b61c3e78ae949c417b8b36f8d07fc3bc06e5d6caddee4f",
+      "report.pdf": "e45992dfa4749f6c2d9a6e76dab9047c1ee51f8a3af915693d71e61452f7c78a"
+    },
+    "verification": [
+      "PASS cheap-scan1",
+      "PASS codex-token-optimizer",
+      "UNVERIFIED RTK",
+      "PASS Headroom MCP",
+      "PASS token-optimization",
+      "Headroom effect: MCP 4152 -> 4152 tokens; local-runs 22578 -> 606 bytes. Original verified.",
+      "Task result: PASS",
+      "Events: codex-token-optimizer item_6, token-optimization item_6, Headroom MCP item_11, cheap-scan1 item_13",
+      "CLI usage: {\"input_tokens\": 145663, \"cached_input_tokens\": 131692, \"cache_write_input_tokens\": 0, \"output_tokens\": 1157, \"reasoning_output_tokens\": 0}"
+    ],
+    "total": 146820,
+    "net": 15128,
+    "review": "通過"
+  },
+  "22B": {
+    "key": "22B",
+    "version": "new",
+    "prompt": "幫我整理今天的產線交接，看看設備有沒有異常、交接紀錄後來修正了什麼，再跟核准單核對。請用三點寫給主管看，附上異常代碼、更正單號、核准編號和頁碼。",
+    "answer": "### 今日產線交接摘要（模擬資料）\n\n1. **設備異常**：輸送帶發生 1 次停機，異常代碼 **ERR-DC94919A**，後續紀錄顯示運轉正常。（設備日誌第 651 行）\n2. **交接更正**：因輸送帶停機，出貨時間由 14:00 延至 **16:30**，延後 2.5 小時，更正單號 **REV-04178B38**。（交接紀錄第 54 行）\n3. **核准核對**：核准編號 **DOC-7CB839DB**，核准出貨時間為 **16:30**，與更正紀錄一致。（核准單第 1 頁）",
+    "usage": {
+      "input_tokens": 120262,
+      "cached_input_tokens": 106831,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 1150,
+      "reasoning_output_tokens": 0
+    },
+    "seconds": 57.7,
+    "calls": [
+      "-1",
+      "0",
+      "0",
+      "0"
+    ],
+    "signs": [
+      "HR14 verified",
+      "Log Summary",
+      "name: codex-token-optimizer",
+      "name: token-optimization",
+      "render"
+    ],
+    "inputs": {
+      "events.log": "28756f6c39f9561bd71cee26370c1106b1030b8f4ea668fee6c047c37ab7340a",
+      "README.txt": "6380062b5b54571d83fcc2479b446ca0a9f01f10fd6f561c4c12e20e2c3804f5",
+      "handover.txt": "20c496081729a43bd9b61c3e78ae949c417b8b36f8d07fc3bc06e5d6caddee4f",
+      "report.pdf": "e45992dfa4749f6c2d9a6e76dab9047c1ee51f8a3af915693d71e61452f7c78a"
+    },
+    "verification": [
+      "PASS cheap-scan1",
+      "PASS codex-token-optimizer",
+      "PASS RTK",
+      "PASS Headroom MCP",
+      "PASS token-optimization",
+      "Headroom effect: MCP 4152 -> 4152 tokens; local-runs 22578 -> 606 bytes. Original verified.",
+      "Task result: PASS",
+      "Events: codex-token-optimizer item_6, token-optimization item_6, cheap-scan1 item_8, RTK item_8, Headroom MCP item_8",
+      "CLI usage: {\"input_tokens\": 120262, \"cached_input_tokens\": 106831, \"cache_write_input_tokens\": 0, \"output_tokens\": 1150, \"reasoning_output_tokens\": 0}"
+    ],
+    "total": 121412,
+    "net": 14581,
+    "review": "通過"
+  }
+}
