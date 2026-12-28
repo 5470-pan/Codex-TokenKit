@@ -1,10 +1,10 @@
 # Codex TokenKit v1.5｜Windows x64
 
-供已獲授權的同仁內部使用。請登入具有此儲存庫權限的 GitHub 帳號。
+供已獲授權的同仁內部使用。下載免登入 GitHub，實際對話驗收仍需登入 Codex。請遵守各元件授權條款，cheap-scan1 的公開再散布授權尚未確認。
 
-## [下載一鍵安裝包](./Codex-TokenKit-Windows-x64.zip)
+## [下載一鍵安裝包](https://github.com/5470-pan/Codex-TokenKit/raw/refs/heads/main/Codex-TokenKit-Windows-x64.zip)
 
-1. 點上方連結，再按 **Download raw file**。請下載指定 ZIP，避免誤用儲存庫的原始碼壓縮檔。
+1. 點上方連結直接下載。請下載指定 ZIP，避免誤用儲存庫的原始碼壓縮檔。
 2. 閱讀 [安裝與更新說明](./安裝及使用說明.txt) 和 [資安檢查摘要](./資安檢查摘要.txt)。用 PowerShell 執行 `Get-FileHash .\Codex-TokenKit-Windows-x64.zip`，與 [SHA-256](./Codex-TokenKit-Windows-x64.sha256.txt) 比對。
 3. 確認 Codex 已登入，退出 Codex。解壓縮到本機短路徑，再雙擊 **Install.cmd**。安裝需要網路，缺少 uv 和 Python 3.13 時會自動下載。
 4. 等待 **LOCAL 5/5 PASS** 和 **LIVE 5/5 PASS**，重開 Codex 並開新對話。每次執行本機檢查通過後會使用一次真實對話額度。若驗收有誤，請依說明檢查，不要略過公司安全限制。
