@@ -1,10 +1,12 @@
-# Codex TokenKit v1.8｜Windows x64
+# Codex TokenKit v1.9｜Windows x64
 
-v1.8 縮短常駐規則，簡單改寫直接交付。批次只回傳兩份最佳化指引的名稱、用途摘錄與完整雜湊。疑義須追查原檔。升級保留舊版 review17.py 供回復，日常使用 review18.py。
+三種情境各三次，排除快取用量減少 13.00%，含快取減少 4.51%，累計耗時縮短 11.41%。會議提醒合計慢 3.14 秒。測試結果受快取及重試影響，詳見 BENCHMARK-v1.9.md。
 
-[下載一鍵安裝包](https://github.com/5470-pan/Codex-TokenKit/raw/refs/heads/main/Codex-TokenKit-Windows-x64.zip) · [安裝與更新說明](./安裝及使用說明.txt) · [實測報告](./BENCHMARK-v1.8.md)
+v1.9 保留原本的選檔流程。單頁 PDF 另提供 proof.png 核對圖，只略去完整純白的上下邊界。逐像素驗證補回白邊後與原圖一致，保留完整 p1.png。版面、位置、疑義或未涵蓋內容仍須看完整頁面。保留舊版 review18.py 供回復。
 
-v1.8 以 Python 標準函式庫的唯讀日誌分析取代 RTK。安裝及執行都不需要 rtk.exe，不調整防毒、EDR、執行原則或排除清單。舊版 RTK 不會自動刪除。此替代只涵蓋日誌統計，沒有提供 RTK 的其他命令。
+[下載一鍵安裝包](https://github.com/5470-pan/Codex-TokenKit/raw/refs/heads/main/Codex-TokenKit-Windows-x64.zip) · [安裝與更新說明](./安裝及使用說明.txt) · [實測報告](./BENCHMARK-v1.9.md)
+
+v1.9 以 Python 標準函式庫的唯讀日誌分析取代 RTK。安裝及執行都不需要 rtk.exe，不調整防毒、EDR、執行原則或排除清單。舊版 RTK 不會自動刪除。此替代只涵蓋日誌統計，沒有提供 RTK 的其他命令。
  
 只處理已獲授權的本機公開資料。不要把公司機密、個資或憑證放入摘要流程。日誌分析程式本身不連網、不改原檔，但工具輸出與對話會依 Codex 帳號規範處理。PDF 會在工作目錄新增 pdf17-* 資料夾，請依公司規定保管或清除。
 
