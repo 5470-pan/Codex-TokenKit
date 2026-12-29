@@ -1,11 +1,15 @@
 ﻿TokenKit v1｜2026-12-28｜內部分享用
+
+安裝前請讀 DEPENDENCIES.md。PyMuPDF 2.3 採 AGPL v3 或 Artifex 商業授權。請先確認公司允許本機使用及整合方式，無法符合條件時請暫停安裝並洽 IT。自動下載不免除授權義務。請勿轉發整個已安裝環境。
+
+本版不含 RTK 執行檔或 Python 套件。全新安裝需 Windows 系統 curl.exe，從 rtk-ai/rtk 官方 GitHub 下載 RTK OSS 1.4.0，驗證 ZIP 與執行檔 SHA-256。兩份鎖版清單由 uv 從 https://pypi.org/simple 取得或使用其快取。若公司要求內部鏡像，請先洽 IT，勿繞過網路政策。既有安裝沿用原檔並驗證。
 三個技能來自現有本機副本。無版號者以 manifest.json 內的逐檔 SHA-256 識別，公開專案供對照，未證明與上游特定 commit 完全相同。
 • cheap-scan1 採用 Codex 本機改寫版，原專案 naj2r/claude-econ-paper-template 標示 MIT。再散布時請保留 LICENSE-cheap-scan1.txt。此聲明不涵蓋 PyMuPDF 或其他元件。
 https://github.com/naj2r/claude-econ-paper-template/blob/31b21ac18ba724b08a7e8f79cf2d216fa830b60e/README.md#license
 依賴 PyMuPDF 2.3，請按公司規範確認使用條款。https://pypi.org/project/PyMuPDF/2.3/
 • codex-token-optimizer 無版號。https://github.com/HelloWorld668/codex-token-optimizer/security/advisories
 • token-optimization 1.8.3 同仁修改版。https://github.com/bm629/agent-skills/security/advisories
-• RTK OSS 1.4.0 Windows x64，內含官方 EXE 與授權。原發行壓縮檔 SHA-256 為 21b784caca5ade58b7db59ef91cd57d6ba453fe16f4416d47351526b0f65ae37，已比對。未附 OpenClaw 外掛，不使用 rewrite、自動放行或攔截。舊版專案過濾器與 rewrite 公告所列受影響版本早於本版。
+• RTK OSS 1.4.0 Windows x64，僅附授權，安裝時下載官方 EXE。原發行壓縮檔 SHA-256 為 21b784caca5ade58b7db59ef91cd57d6ba453fe16f4416d47351526b0f65ae37，已比對。未附 OpenClaw 外掛，不使用 rewrite、自動放行或攔截。舊版專案過濾器與 rewrite 公告所列受影響版本早於本版。
 https://github.com/rtk-ai/rtk/releases/tag/v1.4.0
 https://github.com/rtk-ai/rtk/security/advisories
 • Headroom AI 0.46.0 以 stdio 啟動，限 compress、retrieve、stats。停用 read、遙測與 beacon，不開 WebSocket 伺服器。官方檔案讀取及 WebSocket 公告分別列出 0.43.0 與 0.35.0 修正版。

@@ -1,5 +1,9 @@
 ﻿Codex 節省 Token 工具包 v1.5 一鍵安裝版｜Windows x64 同仁版
 
+安裝前請讀 DEPENDENCIES.md。PyMuPDF 2.3 採 AGPL v3 或 Artifex 商業授權。請先確認公司允許本機使用及整合方式，無法符合條件時請暫停安裝並洽 IT。自動下載不免除授權義務。請勿轉發整個已安裝環境。
+
+本版不含 RTK 執行檔或 Python 套件。全新安裝需 Windows 系統 curl.exe，從 rtk-ai/rtk 官方 GitHub 下載 RTK OSS 1.4.0，驗證 ZIP 與執行檔 SHA-256。兩份鎖版清單由 uv 從 https://pypi.org/simple 取得或使用其快取。若公司要求內部鏡像，請先洽 IT，勿繞過網路政策。既有安裝沿用原檔並驗證。
+
 新版簡化常駐規則，保留五項工具、模型設定與逐筆驗證。全域區塊以精簡英文撰寫，平常照常使用中文交辦。
 
 重要：每次執行 Install.cmd 且本機檢查通過後，會自動使用目前登入的 Codex 帳號執行一次真實對話，消耗用量。請先確認公司允許及帳號有可用額度。
@@ -8,7 +12,7 @@
 已安裝 v1.1、v1.2、v1.3 或 v1.4 的同仁也可直接執行新版 Install.cmd。辨識到未修改的舊版區塊時，會先備份 AGENTS.md 和 headroom-stdin.py，更新 TokenKit 區塊，只在原版輔助程式較舊時才替換。本機驗收失敗時回復兩檔。自訂版輔助程式不會被覆蓋。若區塊已自訂、重複或缺少標記，會保留原檔並停止，請 IT 比對 rules.md。既有對話須重開。
 1. 適用一般使用者帳號、Windows 10/11 x64、已登入並使用過的 Codex。需要網路、Windows PowerShell 5.1 及公司允許存取 GitHub 和 Python 套件來源。無須手動準備 uv 或 Python。
 2. 確認收到的 ZIP 來自可信同事，用 Get-FileHash .\Codex-TokenKit-Windows-x64.zip 對照分享者另附的 SHA-256。請先讀 SECURITY.txt。公司若管制程式執行或套件來源，請交 IT 審查，勿略過警示。
-3. 完全退出 Codex。將整包解壓縮到本機短路徑，例如 C:\Temp\TokenKit。勿在 ZIP 內直接開啟。雙擊 Install.cmd，無須系統管理員權限。執行代表同意自動補裝 uv 及下載 Python 3.13（若缺少）及兩份 txt 清單的 Python 套件，建立個人環境、安裝三個技能、複製 RTK 及新增本機 Headroom MCP 和全域規則。無須提供 API 金鑰。這是連網安裝包。
+3. 完全退出 Codex。將整包解壓縮到本機短路徑，例如 C:\Temp\TokenKit。勿在 ZIP 內直接開啟。雙擊 Install.cmd，無須系統管理員權限。執行代表同意自動補裝 uv 及下載 Python 3.13（若缺少）及兩份 txt 清單的 Python 套件，建立個人環境、安裝三個技能、下載並驗證 RTK 及新增本機 Headroom MCP 和全域規則。無須提供 API 金鑰。這是連網安裝包。
 4. 初次下載與檢查可能要數分鐘。先看 LOCAL 5/5 PASS，再等 LIVE 5/5 PASS。兩者都通過才算驗收完成。若出現 Existing 或 Already exists，保留既有版本，交 IT 比對，不要刪除或覆蓋。下載失敗請確認公司代理與套件來源。失敗時查看前面的錯誤訊息，保留備份位置。安裝程式會嘗試回復，強制中斷可能留下部分檔案。
 5. 重開 Codex 並開新對話。若公司禁止 MCP、技能停用、專案有更具體規則或對話沿用舊設定，可能限制自動使用。PDF 原頁核對建議具備 Codex 的 PDF 技能，包內未另附此技能。缺少時請核對渲染圖，無法確認的頁碼須列出。
 
