@@ -1,6 +1,6 @@
 # Codex TokenKit v1.5｜Windows x64
 
-供已獲授權的同仁內部使用。下載免登入 GitHub，實際對話驗收仍需登入 Codex。請遵守各元件授權條款，cheap-scan1 的公開再散布授權尚未確認。
+供已獲授權的同仁內部使用。下載免登入 GitHub，實際對話驗收仍需登入 Codex。請遵守各元件授權條款，cheap-scan1 為 Codex 改寫版。[原專案標示 MIT](https://github.com/naj2r/claude-econ-paper-template/blob/31b21ac18ba724b08a7e8f79cf2d216fa830b60e/README.md#license)，再散布時請保留[授權聲明](./LICENSE-cheap-scan1.txt)。此授權不涵蓋其他元件。
 
 ## [下載一鍵安裝包](https://github.com/5470-pan/Codex-TokenKit/raw/refs/heads/main/Codex-TokenKit-Windows-x64.zip)
 

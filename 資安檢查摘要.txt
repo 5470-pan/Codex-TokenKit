@@ -1,6 +1,8 @@
 ﻿TokenKit v1｜2026-12-28｜內部分享用
 三個技能來自現有本機副本。無版號者以 manifest.json 內的逐檔 SHA-256 識別，公開專案供對照，未證明與上游特定 commit 完全相同。
-• cheap-scan1 本機版，未能確認完全相同的公開版本或授權，限有權使用的內部同仁。依賴 PyMuPDF 2.3，請按公司規範確認使用條款。https://pypi.org/project/PyMuPDF/2.3/
+• cheap-scan1 採用 Codex 本機改寫版，原專案 naj2r/claude-econ-paper-template 標示 MIT。再散布時請保留 LICENSE-cheap-scan1.txt。此聲明不涵蓋 PyMuPDF 或其他元件。
+https://github.com/naj2r/claude-econ-paper-template/blob/31b21ac18ba724b08a7e8f79cf2d216fa830b60e/README.md#license
+依賴 PyMuPDF 2.3，請按公司規範確認使用條款。https://pypi.org/project/PyMuPDF/2.3/
 • codex-token-optimizer 無版號。https://github.com/HelloWorld668/codex-token-optimizer/security/advisories
 • token-optimization 1.8.3 同仁修改版。https://github.com/bm629/agent-skills/security/advisories
 • RTK OSS 1.4.0 Windows x64，內含官方 EXE 與授權。原發行壓縮檔 SHA-256 為 21b784caca5ade58b7db59ef91cd57d6ba453fe16f4416d47351526b0f65ae37，已比對。未附 OpenClaw 外掛，不使用 rewrite、自動放行或攔截。舊版專案過濾器與 rewrite 公告所列受影響版本早於本版。
@@ -16,7 +18,7 @@ cheap-scan1 的 NVIDIA 評分 7 LOW，有一項 MEDIUM，未在 SKILL.md 宣告�
 codex-token-optimizer 的 NVIDIA 評分 0 LOW。
 原 token-optimization 的 NVIDIA 評分 75 HIGH，建議不安裝。人工核對原 SKILL.md 第 317、329、397 行與 references/agent-loop-patterns.md 第 158 行，涉及重設對話指令表、Claude 設定路徑及格式索引文字。原版未隨包散發。修改版移除跨平台指令表、Claude 專屬設定章節，調整格式索引用語並補充不得擅換模型等限制。
 掃描並非安全保證。安裝器、RTK 執行檔、stdin 輔助程式及線上取得的 Python 套件不在技能雙掃範圍。套件固定版本，未逐一鎖定下載檔雜湊。安裝器未數位簽章，請另核對整包雜湊。請勿把機密及個資送入壓縮工具。一般 Codex 對話仍依組織資料政策處理。
-最終版複掃結果：同仁版 token-optimization 的 NVIDIA 評分 0 LOW。三個最終技能的 Cisco 結果皆為 INFO 各一項，均為 SKILL.md 未列授權欄位。兩個 MIT 專案附授權檔。
+最終版複掃結果：同仁版 token-optimization 的 NVIDIA 評分 0 LOW。三個最終技能的 Cisco 結果皆為 INFO 各一項，均為 SKILL.md 未列授權欄位。本次已補附 cheap-scan1 的 MIT 聲明，技能及程式未變動。
 
 v1.1 一鍵安裝更新
 三個技能的內容沿用前次雙掃版本。本次變更安裝器、全域備援呼叫路徑與驗收流程。安裝器優先使用本包已下載的 uv 或 PATH 可用的 uv.exe，缺少時從官方 GitHub Release 下載 Windows x64 uv 0.14.0，對照官方發行資產 SHA-256 4599e5fcab7f4eb1c1524c2ead0a95f825971b5d32015cdc22477193b4b7e27f，再解壓使用。Python 3.13 的尋找及下載由 uv 管理。此流程需允許網路存取。

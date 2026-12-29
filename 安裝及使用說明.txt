@@ -50,5 +50,5 @@ LIVE NOT VERIFIED 表示未能全部證實。請查看未驗證項目和 Task re
 %LOCALAPPDATA%\CodexTools 下的 rtk.exe、headroom-stdin.py、headroom-0.46.0、TokenKit-chat.txt、TokenKit-check.txt
 uv、下載快取及共用 Python 由 IT 依需要管理。
 
-
-
+cheap-scan1 採用 Codex 本機改寫版，原專案 naj2r/claude-econ-paper-template 標示 MIT。再散布時請保留 LICENSE-cheap-scan1.txt。此聲明不涵蓋 PyMuPDF 或其他元件。
+https://github.com/naj2r/claude-econ-paper-template/blob/31b21ac18ba724b08a7e8f79cf2d216fa830b60e/README.md#license
