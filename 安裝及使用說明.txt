@@ -1,18 +1,20 @@
-Codex TokenKit v1.7｜Windows x64 安裝及使用說明
+Codex TokenKit v1.8｜Windows x64 安裝及使用說明
 
-v1.7 以 Python 標準函式庫的唯讀日誌分析取代 RTK。安裝及執行都不需要 rtk.exe，不調整防毒、EDR、執行原則或排除清單。舊版 RTK 不會自動刪除。此替代只涵蓋日誌統計，沒有提供 RTK 的其他命令。
+v1.8 縮短常駐規則，簡單改寫直接交付。批次只回傳兩份最佳化指引的名稱、用途摘錄與完整雜湊。疑義須追查原檔。升級保留舊版 review17.py 供回復，日常使用 review18.py。
+
+v1.8 以 Python 標準函式庫的唯讀日誌分析取代 RTK。安裝及執行都不需要 rtk.exe，不調整防毒、EDR、執行原則或排除清單。舊版 RTK 不會自動刪除。此替代只涵蓋日誌統計，沒有提供 RTK 的其他命令。
  
 只處理已獲授權的本機公開資料。不要把公司機密、個資或憑證放入摘要流程。日誌分析程式本身不連網、不改原檔，但工具輸出與對話會依 Codex 帳號規範處理。PDF 會在工作目錄新增 pdf17-* 資料夾，請依公司規定保管或清除。
 
 PDF 引擎已換成 pypdfium2 5.16.1（PDFium 161）。可免費商用及依條款公開再散布。安裝時從 PyPI 取得 Windows x64 wheel，核對 SHA-256。ZIP 不含引擎，若另行散布二進位檔，須一併保留封裝、PDFium 和第三方授權。
 
-同仁版 v1.1 至 v1.6 可執行 Install.cmd 升級。原版 v1.6 的升級及失敗回復已實測。若規則或工具經自訂，請先交 IT 合併，不要覆寫。
+同仁版 v1.1 至 v1.7 可執行 Install.cmd 升級。原版 v1.7 的升級及失敗回復已實測。若規則或工具經自訂，請先交 IT 合併，不要覆寫。
 
 請先閱讀 DEPENDENCIES.md。
 
 連網安裝會使用 GitHub、Astral 及 PyPI。套件來源若受公司管控，請先與 IT 確認。不要繞過限制。
 
-批次處理時由 review17.py 呼叫本機工具，接受一至八個指定的 .log、.txt、.pdf 檔案。大型任務可分批處理。長文字由 Headroom MCP 驗證後取回原文。
+批次處理時由 review18.py 呼叫本機工具，接受一至八個指定的 .log、.txt、.pdf 檔案。大型任務可分批處理。長文字由 Headroom MCP 驗證後取回原文。
 
 重要：每次執行 Install.cmd 且本機檢查通過後，會自動使用目前登入的 Codex 帳號執行一次真實對話，消耗用量。請先確認公司允許及帳號有可用額度。
 
@@ -60,7 +62,7 @@ LIVE NOT VERIFIED 表示未能全部證實。請查看未驗證項目和 Task re
 %USERPROFILE%\.agents\skills 下的 cheap-scan1、codex-token-optimizer、token-optimization
 %USERPROFILE%\.codex\skills\cheap-scan1\read.py（原技能指定的相容位置）
 %USERPROFILE%\.local\share\cheap-scan1-pdf
-%LOCALAPPDATA%\CodexTools 下的 review17.py、log-summary.py、headroom-stdin.py、headroom-0.46.0、TokenKit-chat.txt、TokenKit-check.txt
+%LOCALAPPDATA%\CodexTools 下的 review18.py、log-summary.py、headroom-stdin.py、headroom-0.46.0、TokenKit-chat.txt、TokenKit-check.txt
 uv、下載快取及共用 Python 由 IT 依需要管理。
 
 cheap-scan1 採用 Codex 本機改寫版，原專案 naj2r/claude-econ-paper-template 標示 MIT。再散布時請保留 LICENSE-cheap-scan1.txt。此聲明不涵蓋 PDFium 或其他元件。

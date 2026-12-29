@@ -1,8 +1,8 @@
-# TokenKit v1.7 相依套件授權盤點（Windows x64）
+# TokenKit v1.8 相依套件授權盤點（Windows x64）
 
 本表依兩份鎖版清單與已安裝 wheel 的 METADATA、授權檔整理。PDF 1 筆、Headroom 81 筆，合併 82 個名稱及版本。連結供查閱各版發行資料。結論適用於同一法人內、員工在本機使用未修改套件。未稽核每個二進位內嵌庫、商業合約或企業自行加裝的外掛，不是整包對外再授權。
 
-v1.7 移除 RTK 相依性，log-summary.py 和 review17.py 只用 Python 標準函式庫協調既有工具。歷史版本及上游技能文件仍可能提及 RTK。
+v1.8 移除 RTK 相依性，log-summary.py 和 review18.py 只用 Python 標準函式庫協調既有工具。歷史版本及上游技能文件仍可能提及 RTK。
 
 ## 安裝與分享
 
