@@ -1,23 +1,19 @@
-﻿TokenKit v1.6｜2026-12-28｜內部分享用
+TokenKit v1.7｜Windows x64
 
-驗收限制：本機六項 PDF 測試通過，文字 Token 減少 3.05%。三項日常 Codex 對話總 Token 增加 41.38%，兩版皆未驗證 RTK。本機 Windows 拒絕執行 RTK（WinError 5），完整五項驗收未通過。相同限制下安裝可能中止或回復，請洽 IT，勿停用防護。
+v1.7 以 Python 標準函式庫的唯讀日誌分析取代 RTK。安裝及執行都不需要 rtk.exe，不調整防毒、EDR、執行原則或排除清單。舊版 RTK 不會自動刪除。此替代只涵蓋日誌統計，沒有提供 RTK 的其他命令。
+ 
+只處理已獲授權的本機公開資料。不要把公司機密、個資或憑證放入摘要流程。日誌分析程式本身不連網、不改原檔，但工具輸出與對話會依 Codex 帳號規範處理。PDF 會在工作目錄新增 pdf17-* 資料夾，請依公司規定保管或清除。
 
-PDF 引擎已換成 pypdfium2 5.16.1（PDFium 161）。可免費商用及依條款公開再散布。安裝時從 PyPI 取得 Windows x64 wheel，核對 SHA-256。ZIP 不含引擎，若另行散布二進位檔，須一併保留封裝、PDFium 和第三方授權。
+支援工作目錄下的 UTF-8 .log，含 BOM。辨識行首 INFO、ERROR、WARN、WARNING、FATAL、CRITICAL、DEBUG、TRACE，允許方括號及部分 ISO 時間戳。逐行核對總數、各等級、異常位置與 SHA-256。INFO 不代表業務已成功，仍須核對文字。非 INFO 及部分包含異常關鍵字的 INFO 會列為待查。最多顯示 40 筆、約 6,000 字元。未知、截斷、跨行、空檔或編碼不符時須回查原檔，不能推論沒有異常。讀取時發現檔案大小、時間或識別碼變更會停止。
 
-同仁版 v1.1 至 v1.5 可在關閉 Codex 後執行 Install.cmd 升級。只更新已識別的原版檔案。舊 PDF 環境留作回復，新版只使用 cheap-scan1-pdf。若曾自訂技能、路徑或規則，請交 IT 比對。重開 Codex 並建立新對話。
+三個技能與 v1.6 逐檔相同。下方為既有技能掃描紀錄，不涵蓋本次新增的獨立輔助程式。安裝器未簽章。執行前請比對整包 SHA-256，簽章或公司政策不允許時應停止。
 
-請先閱讀 DEPENDENCIES.md。
-
-本版不含 RTK 執行檔或 Python 套件。全新安裝需 Windows 系統 curl.exe，從 rtk-ai/rtk 官方 GitHub 下載 RTK OSS 1.4.0，驗證 ZIP 與執行檔 SHA-256。兩份鎖版清單由 uv 從 https://pypi.org/simple 取得或使用其快取。若公司要求內部鏡像，請先洽 IT，勿繞過網路政策。
 三個技能來自現有本機副本。無版號者以 manifest.json 內的逐檔 SHA-256 識別，公開專案供對照，未證明與上游特定 commit 完全相同。
 • cheap-scan1 採用 Codex 本機改寫版，原專案 naj2r/claude-econ-paper-template 標示 MIT。再散布時請保留 LICENSE-cheap-scan1.txt。此聲明不涵蓋 PDFium 或其他元件。
 https://github.com/naj2r/claude-econ-paper-template/blob/31b21ac18ba724b08a7e8f79cf2d216fa830b60e/README.md#license
 PDFium 來源 https://pypi.org/project/pypdfium2/5.16.1/ 。新版讀取腳本及技能說明已經 Cisco 2.3.3 靜態與行為分析及 NVIDIA SkillSpector 2.13.8 本機靜態分析。Cisco 一項 INFO（未列授權欄位），NVIDIA 7 LOW，含一項 MEDIUM（未宣告寫檔範圍）。在新資料夾輸出文字與 PNG。掃描不含原生 PDFium 函式庫。
 • codex-token-optimizer 無版號。https://github.com/HelloWorld668/codex-token-optimizer/security/advisories
 • token-optimization 1.8.3 同仁修改版。https://github.com/bm629/agent-skills/security/advisories
-• RTK OSS 1.4.0 Windows x64，僅附授權，安裝時下載官方 EXE。原發行壓縮檔 SHA-256 為 21b784caca5ade58b7db59ef91cd57d6ba453fe16f4416d47351526b0f65ae37，已比對。未附 OpenClaw 外掛，不使用 rewrite、自動放行或攔截。舊版專案過濾器與 rewrite 公告所列受影響版本早於本版。
-https://github.com/rtk-ai/rtk/releases/tag/v1.4.0
-https://github.com/rtk-ai/rtk/security/advisories
 • Headroom AI 0.46.0 以 stdio 啟動，限 compress、retrieve、stats。停用 read、遙測與 beacon，不開 WebSocket 伺服器。官方檔案讀取及 WebSocket 公告分別列出 0.43.0 與 0.35.0 修正版。
 https://github.com/headroomlabs-ai/headroom/security/advisories
 https://pypi.org/project/headroom-ai/0.46.0/
@@ -27,21 +23,6 @@ Cisco AI Defense Skill Scanner 2.3.3（含 behavioral）與 NVIDIA SkillSpector 
 cheap-scan1 的 NVIDIA 評分 7 LOW，有一項 MEDIUM，未在 SKILL.md 宣告寫檔範圍。人工核對 read.py 會在指定資料夾產生文字與頁面影像。只使用新工作目錄。
 codex-token-optimizer 的 NVIDIA 評分 0 LOW。
 原 token-optimization 的 NVIDIA 評分 75 HIGH，建議不安裝。人工核對原 SKILL.md 第 317、329、397 行與 references/agent-loop-patterns.md 第 158 行，涉及重設對話指令表、Claude 設定路徑及格式索引文字。原版未隨包散發。修改版移除跨平台指令表、Claude 專屬設定章節，調整格式索引用語並補充不得擅換模型等限制。
-掃描並非安全保證。安裝器、RTK 執行檔、stdin 輔助程式及線上取得的 Python 套件不在技能雙掃範圍。套件固定版本，未逐一鎖定下載檔雜湊。安裝器未數位簽章，請另核對整包雜湊。請勿把機密及個資送入壓縮工具。一般 Codex 對話仍依組織資料政策處理。
 最終版複掃結果：同仁版 token-optimization 的 NVIDIA 評分 0 LOW。三個最終技能的 Cisco 結果皆為 INFO 各一項，均為 SKILL.md 未列授權欄位。本次已補附 cheap-scan1 的 MIT 聲明，技能及程式未變動。
 
-v1.1 一鍵安裝更新
-舊版三個技能的內容沿用當時雙掃版本。本次變更安裝器、全域備援呼叫路徑與驗收流程。安裝器優先使用本包已下載的 uv 或 PATH 可用的 uv.exe，缺少時從官方 GitHub Release 下載 Windows x64 uv 0.14.0，對照官方發行資產 SHA-256 4599e5fcab7f4eb1c1524c2ead0a95f825971b5d32015cdc22477193b4b7e27f，再解壓使用。Python 3.13 的尋找及下載由 uv 管理。此流程需允許網路存取。
-https://github.com/astral-sh/uv/releases/tag/0.14.0
-
-v1.2 自動對話驗收
-三個技能未改。新增的安裝器驗收程式不在原技能雙掃範圍。完成本機驗收後會連線一次，使用同仁的已登入 Codex 帳號與用量。以臨時工作目錄及合成資料測試，無額外 API 金鑰、不修改信任清單。Codex 仍會依帳號設定載入可用指引與工具。對話失敗不移除已通過本機測試的安裝。若組織禁止連線驗收，請勿執行本版。
-
-v1.3 自動分流與舊版更新
-三個技能目錄不變，調整全域指引、合成驗收任務與安裝程式。已知舊版區塊需符合內建雜湊才可自動更新。備份僅存於本機。自然語言測試不在交辦文字中指定工具，不變更權限或信任設定。測試資料皆由程式產生，正式工作仍須確認資料可用範圍。
-
-v1.4 Headroom 取回修正
-沿用 Headroom AI 0.46.0。更新全域指引、安裝與驗收程式、UTF-8 輔助程式，未更動三個技能的內容。輔助程式只讀指定的公開文字檔或標準輸入，透過本機 stdio MCP 驗證，未啟用 headroom_read 或另架代理。腳本屬於技能雙掃範圍之外。安裝時核對舊輔助程式與舊規則雜湊，自訂版保留。輸出仍可能包含原文，請勿使用敏感資料。
-
-v1.5 效率更新
-延用 v1.4 三個技能、RTK、Headroom 輔助程式及相依版本，僅調整常駐指引、版本辨識與更新流程。保持原有安全檢查、權限與驗收門檻。自訂規則不覆寫。
+PDF wheel 固定 SHA-256。Headroom 套件使用固定版本，未逐一鎖定下載雜湊。

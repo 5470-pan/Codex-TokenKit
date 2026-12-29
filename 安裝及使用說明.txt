@@ -1,24 +1,26 @@
-﻿Codex 節省 Token 工具包 v1.6 一鍵安裝版｜Windows x64 同仁版
+Codex TokenKit v1.7｜Windows x64 安裝及使用說明
 
-驗收限制：本機六項 PDF 測試通過，文字 Token 減少 3.05%。三項日常 Codex 對話總 Token 增加 41.38%，兩版皆未驗證 RTK。本機 Windows 拒絕執行 RTK（WinError 5），完整五項驗收未通過。相同限制下安裝可能中止或回復，請洽 IT，勿停用防護。
+v1.7 以 Python 標準函式庫的唯讀日誌分析取代 RTK。安裝及執行都不需要 rtk.exe，不調整防毒、EDR、執行原則或排除清單。舊版 RTK 不會自動刪除。此替代只涵蓋日誌統計，沒有提供 RTK 的其他命令。
+ 
+只處理已獲授權的本機公開資料。不要把公司機密、個資或憑證放入摘要流程。日誌分析程式本身不連網、不改原檔，但工具輸出與對話會依 Codex 帳號規範處理。PDF 會在工作目錄新增 pdf17-* 資料夾，請依公司規定保管或清除。
 
 PDF 引擎已換成 pypdfium2 5.16.1（PDFium 161）。可免費商用及依條款公開再散布。安裝時從 PyPI 取得 Windows x64 wheel，核對 SHA-256。ZIP 不含引擎，若另行散布二進位檔，須一併保留封裝、PDFium 和第三方授權。
 
-同仁版 v1.1 至 v1.5 可在關閉 Codex 後執行 Install.cmd 升級。只更新已識別的原版檔案。舊 PDF 環境留作回復，新版只使用 cheap-scan1-pdf。若曾自訂技能、路徑或規則，請交 IT 比對。重開 Codex 並建立新對話。
+同仁版 v1.1 至 v1.6 可執行 Install.cmd 升級。原版 v1.6 的升級及失敗回復已實測。若規則或工具經自訂，請先交 IT 合併，不要覆寫。
 
 請先閱讀 DEPENDENCIES.md。
 
-本版不含 RTK 執行檔或 Python 套件。全新安裝需 Windows 系統 curl.exe，從 rtk-ai/rtk 官方 GitHub 下載 RTK OSS 1.4.0，驗證 ZIP 與執行檔 SHA-256。兩份鎖版清單由 uv 從 https://pypi.org/simple 取得或使用其快取。若公司要求內部鏡像，請先洽 IT，勿繞過網路政策。
+連網安裝會使用 GitHub、Astral 及 PyPI。套件來源若受公司管控，請先與 IT 確認。不要繞過限制。
 
-新版簡化常駐規則，保留五項工具、模型設定與逐筆驗證。全域區塊以精簡英文撰寫，平常照常使用中文交辦。
+批次處理時由 review17.py 呼叫本機工具，接受一至八個指定的 .log、.txt、.pdf 檔案。大型任務可分批處理。長文字由 Headroom MCP 驗證後取回原文。
 
 重要：每次執行 Install.cmd 且本機檢查通過後，會自動使用目前登入的 Codex 帳號執行一次真實對話，消耗用量。請先確認公司允許及帳號有可用額度。
 
 一、安裝或更新
-升級前自動備份原版 PDF 腳本及指引於 %LOCALAPPDATA%\CodexTools\TokenKit-pdf-backup-*。需要更新舊規則時會另行備份。若本機驗收失敗，安裝程式會嘗試還原。若只有實際對話未通過，保留安裝並請 IT 檢查紀錄。
+更新前會備份原版規則與輔助程式。從舊 PDF 版本遷移時另備份舊技能檔。若本機驗收失敗會嘗試還原，只有實際對話未通過時保留安裝，請 IT 查看紀錄。
 1. 適用一般使用者帳號、Windows 10/11 x64、已登入並使用過的 Codex。需要網路、Windows PowerShell 5.1 及公司允許存取 GitHub 和 Python 套件來源。無須手動準備 uv 或 Python。
 2. 確認收到的 ZIP 來自可信同事，用 Get-FileHash .\Codex-TokenKit-Windows-x64.zip 對照分享者另附的 SHA-256。請先讀 SECURITY.txt。公司若管制程式執行或套件來源，請交 IT 審查，勿略過警示。
-3. 完全退出 Codex。將整包解壓縮到本機短路徑，例如 C:\Temp\TokenKit。勿在 ZIP 內直接開啟。雙擊 Install.cmd，無須系統管理員權限。執行代表同意自動補裝 uv 及下載 Python 3.13（若缺少）及兩份 txt 清單的 Python 套件，建立個人環境、安裝三個技能、下載並驗證 RTK 及新增本機 Headroom MCP 和全域規則。無須提供 API 金鑰。這是連網安裝包。
+3. 完全退出 Codex。將整包解壓縮到本機短路徑，例如 C:\Temp\TokenKit。勿在 ZIP 內直接開啟。雙擊 Install.cmd，無須系統管理員權限。執行代表同意自動補裝 uv 及下載 Python 3.13（若缺少）及兩份 txt 清單的 Python 套件，建立個人環境、安裝三個技能、加入原生日誌分析與批次讀取程式 及新增本機 Headroom MCP 和全域規則。無須提供 API 金鑰。這是連網安裝包。
 4. 初次下載與檢查可能要數分鐘。先看 LOCAL 5/5 PASS，再等 LIVE 5/5 PASS。兩者都通過才算驗收完成。若出現 Existing 或 Already exists，保留既有版本，交 IT 比對，不要刪除或覆蓋。下載失敗請確認公司代理與套件來源。失敗時查看前面的錯誤訊息，保留備份位置。安裝程式會嘗試回復，強制中斷可能留下部分檔案。
 5. 重開 Codex 並開新對話。若公司禁止 MCP、技能停用、專案有更具體規則或對話沿用舊設定，可能限制自動使用。PDF 原頁核對建議具備 Codex 的 PDF 技能，包內未另附此技能。缺少時請核對渲染圖，無法確認的頁碼須列出。
 
@@ -27,12 +29,13 @@ PDF 引擎已換成 pypdfium2 5.16.1（PDFium 161）。可免費商用及依條�
 照常交辦即可。每次任務由全域 AGENTS.md 提醒模型按效益選用，沒有攔截命令、修改 PATH 或自動授權。短任務不必啟動五項工具。模型是否選用取決於工作內容和可用權限，無法保證每次觸發或固定節省比例。
 • token-optimization 管理長對話、去重及批次處理。例「整理目前決策、待辦和可回查證據，繼續完成剩餘工作。」
 • codex-token-optimizer 判斷輸出大小與風險。例「檢查這個專案，只列出失敗原因及原始行號。」
-• RTK 精簡大量重複唯讀命令輸出。例「麻煩幫我看一下設備紀錄，今天發生了幾次異常？只要告訴我次數和錯誤代碼。」
+• 原生日誌分析。例如「麻煩幫我看設備紀錄，今天異常幾次，錯誤代碼為何？」
+支援工作目錄下的 UTF-8 .log，含 BOM。辨識行首 INFO、ERROR、WARN、WARNING、FATAL、CRITICAL、DEBUG、TRACE，允許方括號及部分 ISO 時間戳。逐行核對總數、各等級、異常位置與 SHA-256。INFO 不代表業務已成功，仍須核對文字。非 INFO 及部分包含異常關鍵字的 INFO 會列為待查。最多顯示 40 筆、約 6,000 字元。未知、截斷、跨行、空檔或編碼不符時須回查原檔，不能推論沒有異常。讀取時發現檔案大小、時間或識別碼變更會停止。
 • Headroom MCP 處理非敏感長文字。例「請整理這份公開會議紀錄，列出最後決議和更正事項。」請勿交付密碼、個資、公司機密。保留原文，重新啟動後不可依賴舊的取回代碼。
 • cheap-scan1 用於 PDF。例「比較兩份 PDF 的交期、例外與修訂，引用頁碼並核對原頁。」每份文件使用新的本機工作目錄，避免覆蓋。輸出的文字及圖檔依公司資料規範保存與清除。掃描件需看原圖或使用經授權 OCR。
 
 三、自動驗收與重查
-程式在寫入設定後自動檢查五項。cheap-scan1 會產生一頁臨時 PDF，搜尋測試字串並轉圖。RTK 會實際讀檔。Headroom MCP 會在本機測試連線、壓縮、原文取回比對與統計。兩個指引型技能會逐檔驗證雜湊、名稱、說明及全域引用。以上是本機檢查。完成後會自動執行下方的連線對話測試。
+程式在寫入設定後自動檢查五項。cheap-scan1 會產生一頁臨時 PDF，搜尋測試字串並轉圖。原生分析程式會讀取測試檔並檢查計數、原文、行號及讀取前後的雜湊。Headroom MCP 會在本機測試連線、壓縮、原文取回比對與統計。兩個指引型技能會逐檔驗證雜湊、名稱、說明及全域引用。以上是本機檢查。完成後會自動執行下方的連線對話測試。
 請查看視窗或 %LOCALAPPDATA%\CodexTools\TokenKit-check.txt。若尚未進入五項測試即失敗，以視窗錯誤為準。初次安裝的本機檢查失敗會嘗試還原，已補裝的 uv、Python 與快取保留。這一版成功安裝後再次雙擊同一包的 Install.cmd 可重查，重查失敗不移除既有工具。其他同名安裝不會直接覆寫。
 缺少 uv 時安裝至 %LOCALAPPDATA%\CodexTools\uv-0.14.0。Python 3.13 由 uv 尋找或自動下載至使用者環境，不取代其他版本。未變更系統 PATH，命令列未必能直接呼叫 uv 或 python。
 
@@ -42,8 +45,8 @@ PDF 引擎已換成 pypdfium2 5.16.1（PDFium 161）。可免費商用及依條�
 「幫我整理今天的產線交接，看看設備有沒有異常、交接紀錄後來修正了什麼，再跟核准單核對。請用三點寫給主管看，附上異常代碼、更正單號、核准編號和頁碼。」
 程式比對三個編號、修正時間、PDF 頁碼及下列實際執行紀錄。只答對、口頭聲稱使用、工具僅列在清單或本機安裝成功都不算通過。
 • 兩個指引型技能各須有讀取 SKILL.md 的成功紀錄及識別內容，這能證明讀取，無法直接證明模型內部推理。
-• 同一批命令若有錯誤，會在驗收報告列出非零退出碼。已完成的子項只依獨立證據判定，例如產生的 PNG、日誌的實際錯誤和正常筆數或比對成功的 HR14 雜湊。不代表整批命令無錯。
-• PDF 須有擷取結果，或成功轉圖指令及新產生的 PNG 檔。RTK 須有成功的日誌摘要。
+• 若某批指令失敗會列出退出碼。必須有其他成功的指令提供對應證據，否則不得判定該功能通過。
+• PDF 須有成功擷取核准編號與時間的紀錄及新產生的頁面 PNG。原生日誌分析須核對完整計數、原檔 SHA-256、異常行號及代碼。
 • Headroom 須有成功的壓縮呼叫與取回紀錄，回查代碼相符且還原文字一致。Headroom effect 單列該次文字壓縮效果，No savings 表示本次沒有節省，不計入整體用量推估。LIVE 5/5 PASS 只代表這次任務五項都有啟用證據及答案正確。新版優先使用本機輔助程式，需讀到 HR14 驗證行且原始檔 SHA-256 一致。
 • 本機程式在同一個 MCP 工作階段先壓縮、再用回查碼取回，核對 UTF-8 原始位元組，不論壓縮是否變短都要取回。輸出 headroom 表示使用原生精簡文字，local-runs 表示本機合併完全相同的連續行並驗證可還原，source 表示直接查原文。bytes 為內容長度，與帳號扣款、Token 數或節省比例不同。超過 12,000 位元組的預覽不整份列印。任何精確結論請回查原文。
 • 如果看到代理無法連線的警告，請先確認有無驗證成功紀錄。代理狀態與本機 MCP 是否可用分開判斷。無取回碼、超時、比對失敗或權限拒絕，皆回原流程，無需另外開放網路服務。
@@ -57,7 +60,7 @@ LIVE NOT VERIFIED 表示未能全部證實。請查看未驗證項目和 Task re
 %USERPROFILE%\.agents\skills 下的 cheap-scan1、codex-token-optimizer、token-optimization
 %USERPROFILE%\.codex\skills\cheap-scan1\read.py（原技能指定的相容位置）
 %USERPROFILE%\.local\share\cheap-scan1-pdf
-%LOCALAPPDATA%\CodexTools 下的 rtk.exe、headroom-stdin.py、headroom-0.46.0、TokenKit-chat.txt、TokenKit-check.txt
+%LOCALAPPDATA%\CodexTools 下的 review17.py、log-summary.py、headroom-stdin.py、headroom-0.46.0、TokenKit-chat.txt、TokenKit-check.txt
 uv、下載快取及共用 Python 由 IT 依需要管理。
 
 cheap-scan1 採用 Codex 本機改寫版，原專案 naj2r/claude-econ-paper-template 標示 MIT。再散布時請保留 LICENSE-cheap-scan1.txt。此聲明不涵蓋 PDFium 或其他元件。
