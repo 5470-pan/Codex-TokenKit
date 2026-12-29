@@ -1,12 +1,18 @@
-﻿TokenKit v1｜2026-12-28｜內部分享用
+﻿TokenKit v1.6｜2026-12-28｜內部分享用
 
-安裝前請讀 DEPENDENCIES.md。PyMuPDF 2.3 採 AGPL v3 或 Artifex 商業授權。請先確認公司允許本機使用及整合方式，無法符合條件時請暫停安裝並洽 IT。自動下載不免除授權義務。請勿轉發整個已安裝環境。
+驗收限制：本機六項 PDF 測試通過，文字 Token 減少 3.05%。三項日常 Codex 對話總 Token 增加 41.38%，兩版皆未驗證 RTK。本機 Windows 拒絕執行 RTK（WinError 5），完整五項驗收未通過。相同限制下安裝可能中止或回復，請洽 IT，勿停用防護。
 
-本版不含 RTK 執行檔或 Python 套件。全新安裝需 Windows 系統 curl.exe，從 rtk-ai/rtk 官方 GitHub 下載 RTK OSS 1.4.0，驗證 ZIP 與執行檔 SHA-256。兩份鎖版清單由 uv 從 https://pypi.org/simple 取得或使用其快取。若公司要求內部鏡像，請先洽 IT，勿繞過網路政策。既有安裝沿用原檔並驗證。
+PDF 引擎已換成 pypdfium2 5.16.1（PDFium 161）。可免費商用及依條款公開再散布。安裝時從 PyPI 取得 Windows x64 wheel，核對 SHA-256。ZIP 不含引擎，若另行散布二進位檔，須一併保留封裝、PDFium 和第三方授權。
+
+同仁版 v1.1 至 v1.5 可在關閉 Codex 後執行 Install.cmd 升級。只更新已識別的原版檔案。舊 PDF 環境留作回復，新版只使用 cheap-scan1-pdf。若曾自訂技能、路徑或規則，請交 IT 比對。重開 Codex 並建立新對話。
+
+請先閱讀 DEPENDENCIES.md。
+
+本版不含 RTK 執行檔或 Python 套件。全新安裝需 Windows 系統 curl.exe，從 rtk-ai/rtk 官方 GitHub 下載 RTK OSS 1.4.0，驗證 ZIP 與執行檔 SHA-256。兩份鎖版清單由 uv 從 https://pypi.org/simple 取得或使用其快取。若公司要求內部鏡像，請先洽 IT，勿繞過網路政策。
 三個技能來自現有本機副本。無版號者以 manifest.json 內的逐檔 SHA-256 識別，公開專案供對照，未證明與上游特定 commit 完全相同。
-• cheap-scan1 採用 Codex 本機改寫版，原專案 naj2r/claude-econ-paper-template 標示 MIT。再散布時請保留 LICENSE-cheap-scan1.txt。此聲明不涵蓋 PyMuPDF 或其他元件。
+• cheap-scan1 採用 Codex 本機改寫版，原專案 naj2r/claude-econ-paper-template 標示 MIT。再散布時請保留 LICENSE-cheap-scan1.txt。此聲明不涵蓋 PDFium 或其他元件。
 https://github.com/naj2r/claude-econ-paper-template/blob/31b21ac18ba724b08a7e8f79cf2d216fa830b60e/README.md#license
-依賴 PyMuPDF 2.3，請按公司規範確認使用條款。https://pypi.org/project/PyMuPDF/2.3/
+PDFium 來源 https://pypi.org/project/pypdfium2/5.16.1/ 。新版讀取腳本及技能說明已經 Cisco 2.3.3 靜態與行為分析及 NVIDIA SkillSpector 2.13.8 本機靜態分析。Cisco 一項 INFO（未列授權欄位），NVIDIA 7 LOW，含一項 MEDIUM（未宣告寫檔範圍）。在新資料夾輸出文字與 PNG。掃描不含原生 PDFium 函式庫。
 • codex-token-optimizer 無版號。https://github.com/HelloWorld668/codex-token-optimizer/security/advisories
 • token-optimization 1.8.3 同仁修改版。https://github.com/bm629/agent-skills/security/advisories
 • RTK OSS 1.4.0 Windows x64，僅附授權，安裝時下載官方 EXE。原發行壓縮檔 SHA-256 為 21b784caca5ade58b7db59ef91cd57d6ba453fe16f4416d47351526b0f65ae37，已比對。未附 OpenClaw 外掛，不使用 rewrite、自動放行或攔截。舊版專案過濾器與 rewrite 公告所列受影響版本早於本版。
@@ -25,7 +31,7 @@ codex-token-optimizer 的 NVIDIA 評分 0 LOW。
 最終版複掃結果：同仁版 token-optimization 的 NVIDIA 評分 0 LOW。三個最終技能的 Cisco 結果皆為 INFO 各一項，均為 SKILL.md 未列授權欄位。本次已補附 cheap-scan1 的 MIT 聲明，技能及程式未變動。
 
 v1.1 一鍵安裝更新
-三個技能的內容沿用前次雙掃版本。本次變更安裝器、全域備援呼叫路徑與驗收流程。安裝器優先使用本包已下載的 uv 或 PATH 可用的 uv.exe，缺少時從官方 GitHub Release 下載 Windows x64 uv 0.14.0，對照官方發行資產 SHA-256 4599e5fcab7f4eb1c1524c2ead0a95f825971b5d32015cdc22477193b4b7e27f，再解壓使用。Python 3.13 的尋找及下載由 uv 管理。此流程需允許網路存取。
+舊版三個技能的內容沿用當時雙掃版本。本次變更安裝器、全域備援呼叫路徑與驗收流程。安裝器優先使用本包已下載的 uv 或 PATH 可用的 uv.exe，缺少時從官方 GitHub Release 下載 Windows x64 uv 0.14.0，對照官方發行資產 SHA-256 4599e5fcab7f4eb1c1524c2ead0a95f825971b5d32015cdc22477193b4b7e27f，再解壓使用。Python 3.13 的尋找及下載由 uv 管理。此流程需允許網路存取。
 https://github.com/astral-sh/uv/releases/tag/0.14.0
 
 v1.2 自動對話驗收

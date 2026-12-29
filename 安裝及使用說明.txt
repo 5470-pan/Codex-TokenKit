@@ -1,15 +1,21 @@
-﻿Codex 節省 Token 工具包 v1.5 一鍵安裝版｜Windows x64 同仁版
+﻿Codex 節省 Token 工具包 v1.6 一鍵安裝版｜Windows x64 同仁版
 
-安裝前請讀 DEPENDENCIES.md。PyMuPDF 2.3 採 AGPL v3 或 Artifex 商業授權。請先確認公司允許本機使用及整合方式，無法符合條件時請暫停安裝並洽 IT。自動下載不免除授權義務。請勿轉發整個已安裝環境。
+驗收限制：本機六項 PDF 測試通過，文字 Token 減少 3.05%。三項日常 Codex 對話總 Token 增加 41.38%，兩版皆未驗證 RTK。本機 Windows 拒絕執行 RTK（WinError 5），完整五項驗收未通過。相同限制下安裝可能中止或回復，請洽 IT，勿停用防護。
 
-本版不含 RTK 執行檔或 Python 套件。全新安裝需 Windows 系統 curl.exe，從 rtk-ai/rtk 官方 GitHub 下載 RTK OSS 1.4.0，驗證 ZIP 與執行檔 SHA-256。兩份鎖版清單由 uv 從 https://pypi.org/simple 取得或使用其快取。若公司要求內部鏡像，請先洽 IT，勿繞過網路政策。既有安裝沿用原檔並驗證。
+PDF 引擎已換成 pypdfium2 5.16.1（PDFium 161）。可免費商用及依條款公開再散布。安裝時從 PyPI 取得 Windows x64 wheel，核對 SHA-256。ZIP 不含引擎，若另行散布二進位檔，須一併保留封裝、PDFium 和第三方授權。
+
+同仁版 v1.1 至 v1.5 可在關閉 Codex 後執行 Install.cmd 升級。只更新已識別的原版檔案。舊 PDF 環境留作回復，新版只使用 cheap-scan1-pdf。若曾自訂技能、路徑或規則，請交 IT 比對。重開 Codex 並建立新對話。
+
+請先閱讀 DEPENDENCIES.md。
+
+本版不含 RTK 執行檔或 Python 套件。全新安裝需 Windows 系統 curl.exe，從 rtk-ai/rtk 官方 GitHub 下載 RTK OSS 1.4.0，驗證 ZIP 與執行檔 SHA-256。兩份鎖版清單由 uv 從 https://pypi.org/simple 取得或使用其快取。若公司要求內部鏡像，請先洽 IT，勿繞過網路政策。
 
 新版簡化常駐規則，保留五項工具、模型設定與逐筆驗證。全域區塊以精簡英文撰寫，平常照常使用中文交辦。
 
 重要：每次執行 Install.cmd 且本機檢查通過後，會自動使用目前登入的 Codex 帳號執行一次真實對話，消耗用量。請先確認公司允許及帳號有可用額度。
 
 一、安裝或更新
-已安裝 v1.1、v1.2、v1.3 或 v1.4 的同仁也可直接執行新版 Install.cmd。辨識到未修改的舊版區塊時，會先備份 AGENTS.md 和 headroom-stdin.py，更新 TokenKit 區塊，只在原版輔助程式較舊時才替換。本機驗收失敗時回復兩檔。自訂版輔助程式不會被覆蓋。若區塊已自訂、重複或缺少標記，會保留原檔並停止，請 IT 比對 rules.md。既有對話須重開。
+升級前自動備份原版 PDF 腳本及指引於 %LOCALAPPDATA%\CodexTools\TokenKit-pdf-backup-*。需要更新舊規則時會另行備份。若本機驗收失敗，安裝程式會嘗試還原。若只有實際對話未通過，保留安裝並請 IT 檢查紀錄。
 1. 適用一般使用者帳號、Windows 10/11 x64、已登入並使用過的 Codex。需要網路、Windows PowerShell 5.1 及公司允許存取 GitHub 和 Python 套件來源。無須手動準備 uv 或 Python。
 2. 確認收到的 ZIP 來自可信同事，用 Get-FileHash .\Codex-TokenKit-Windows-x64.zip 對照分享者另附的 SHA-256。請先讀 SECURITY.txt。公司若管制程式執行或套件來源，請交 IT 審查，勿略過警示。
 3. 完全退出 Codex。將整包解壓縮到本機短路徑，例如 C:\Temp\TokenKit。勿在 ZIP 內直接開啟。雙擊 Install.cmd，無須系統管理員權限。執行代表同意自動補裝 uv 及下載 Python 3.13（若缺少）及兩份 txt 清單的 Python 套件，建立個人環境、安裝三個技能、下載並驗證 RTK 及新增本機 Headroom MCP 和全域規則。無須提供 API 金鑰。這是連網安裝包。
@@ -50,9 +56,9 @@ LIVE NOT VERIFIED 表示未能全部證實。請查看未驗證項目和 Task re
 確認無其他工作共用後，僅移除本包新增的以下項目，再重開 Codex。勿刪整個設定目錄。
 %USERPROFILE%\.agents\skills 下的 cheap-scan1、codex-token-optimizer、token-optimization
 %USERPROFILE%\.codex\skills\cheap-scan1\read.py（原技能指定的相容位置）
-%USERPROFILE%\.local\share\cheap-scan1-env
+%USERPROFILE%\.local\share\cheap-scan1-pdf
 %LOCALAPPDATA%\CodexTools 下的 rtk.exe、headroom-stdin.py、headroom-0.46.0、TokenKit-chat.txt、TokenKit-check.txt
 uv、下載快取及共用 Python 由 IT 依需要管理。
 
-cheap-scan1 採用 Codex 本機改寫版，原專案 naj2r/claude-econ-paper-template 標示 MIT。再散布時請保留 LICENSE-cheap-scan1.txt。此聲明不涵蓋 PyMuPDF 或其他元件。
+cheap-scan1 採用 Codex 本機改寫版，原專案 naj2r/claude-econ-paper-template 標示 MIT。再散布時請保留 LICENSE-cheap-scan1.txt。此聲明不涵蓋 PDFium 或其他元件。
 https://github.com/naj2r/claude-econ-paper-template/blob/31b21ac18ba724b08a7e8f79cf2d216fa830b60e/README.md#license
